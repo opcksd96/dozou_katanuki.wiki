@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（4章節化細分化・Stash Side Loader 統合・多言語デコレーション・統合プラグイン plugins/ 統治、完全 Mermaid 接続図移行完了）  
 
-**Navigation** : [← 前の章: 第5章：プレゼンテーション層概論（Foolish Frontend & 宣言型UI）](05_foolish_frontend_and_declarative_ui_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第7章：ドライバー層（Core Backend API） →](07_robust_backend_driver_and_api_v4.md)
+**Navigation** : [← 前の章: 第5章：プレゼンテーション層概論（Foolish Frontend & 宣言型UI）](05_foolish_frontend_and_declarative_ui_v4) | [📚 目次 (Home)](Home) | [次の章: 第7章：ドライバー層（Core Backend API） →](07_robust_backend_driver_and_api_v4)
 
 ---
 
@@ -200,4 +200,4 @@ Pythonサイドカーは処理進行ごとに `PROGRESS: {current_index}/{total_
 
 ---
 
-**Navigation** : [← 前の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3）](05_foolish_frontend_and_declarative_ui_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第7章：ドライバー層（Core Backend API） →](07_robust_backend_driver_and_api_v4.md)
+**Navigation** : [← 前の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3）](05_foolish_frontend_and_declarative_ui_v4) | [📚 目次 (Home)](Home) | [次の章: 第7章：ドライバー層（Core Backend API） →](07_robust_backend_driver_and_api_v4)

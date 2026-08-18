@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（テキストグラフ全パージ・Mermaid完全移行・一元設定・7大管理ビュー・Scraper View・二重化バックアップ）
 
-**Navigation** : [← 前の章: 第9章：プラグインアーキテクチャとサイドカー](09_plugin_architecture_and_sidecar_v3.md) | [📚 目次 (Home)](Home.md) | [次の章: 第11章：参考資料・技術文献・型定義カタログ →](11_references_and_literature.md)
+**Navigation** : [← 前の章: 第9章：プラグインアーキテクチャとサイドカー](09_plugin_architecture_and_sidecar_v3) | [📚 目次 (Home)](Home) | [次の章: 第11章：参考資料・技術文献・型定義カタログ →](11_references_and_literature)
 
 ---
 
@@ -287,4 +287,4 @@ PC以外のタブレット、スマートフォン、スマートTV、スマー�
 
 ---
 
-**Navigation** : [← 前の章: 第9章：プラグインアーキテクチャとサイドカー](09_plugin_architecture_and_sidecar_v3.md) | [📚 目次 (Home)](Home.md) | [次の章: 第11章：参考資料・技術文献・型定義カタログ →](11_references_and_literature.md)
+**Navigation** : [← 前の章: 第9章：プラグインアーキテクチャとサイドカー](09_plugin_architecture_and_sidecar_v3) | [📚 目次 (Home)](Home) | [次の章: 第11章：参考資料・技術文献・型定義カタログ →](11_references_and_literature)

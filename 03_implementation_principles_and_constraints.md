@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17
 **ステータス** : 正式仕様（宣言型UI・UDF・シグナル完全準拠、AI暴走防止規約統合）
 
-**Navigation** : [← 前の章: 第2章：外部サービスの概要とサルベージ技術](02_external_services_and_salvage.md) | [📚 目次 (Home)](Home.md) | [次の章: 第4章：データベース設計と仮想ストレージプール →](04_database_and_virtual_storage_pool.md)
+**Navigation** : [← 前の章: 第2章：外部サービスの概要とサルベージ技術](02_external_services_and_salvage) | [📚 目次 (Home)](Home) | [次の章: 第4章：データベース設計と仮想ストレージプール →](04_database_and_virtual_storage_pool)
 
 --------------------------------------------------------------------------------
 
@@ -115,4 +115,4 @@ AIエージェントや開発者が、勝手に複数のターミナルウィン
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第2章：外部サービスの概要とサルベージ技術](02_external_services_and_salvage.md) | [📚 目次 (Home)](Home.md) | [次の章: 第4章：データベース設計と仮想ストレージプール →](04_database_and_virtual_storage_pool.md)
+**Navigation** : [← 前の章: 第2章：外部サービスの概要とサルベージ技術](02_external_services_and_salvage) | [📚 目次 (Home)](Home) | [次の章: 第4章：データベース設計と仮想ストレージプール →](04_database_and_virtual_storage_pool)

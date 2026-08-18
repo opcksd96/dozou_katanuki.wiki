@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（Wayback CDX/Memento・warcio原本保全・Motrix適応型DL・Stash headless制御）
 
-**Navigation** : [← 前の章: 第1章：技術仕様とバックボーン](01_technical_specs_and_backbone.md) | [📚 目次 (Home)](Home.md) | [次の章: 第3章：実装規約・制約原則（宣言型UI・UDF・AI駆動開発） →](03_implementation_principles_and_constraints.md)
+**Navigation** : [← 前の章: 第1章：技術仕様とバックボーン](01_technical_specs_and_backbone) | [📚 目次 (Home)](Home) | [次の章: 第3章：実装規約・制約原則（宣言型UI・UDF・AI駆動開発） →](03_implementation_principles_and_constraints)
 
 --------------------------------------------------------------------------------
 
@@ -129,4 +129,4 @@ GORM（Go ORM）は、Goの型安全な構造体（GORM Models）をSQLite3の�
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第1章：技術仕様とバックボーン](01_technical_specs_and_backbone.md) | [📚 目次 (Home)](Home.md) | [次の章: 第3章：実装規約・制約原則（宣言型UI・UDF・AI駆動開発） →](03_implementation_principles_and_constraints.md)
+**Navigation** : [← 前の章: 第1章：技術仕様とバックボーン](01_technical_specs_and_backbone) | [📚 目次 (Home)](Home) | [次の章: 第3章：実装規約・制約原則（宣言型UI・UDF・AI駆動開発） →](03_implementation_principles_and_constraints)

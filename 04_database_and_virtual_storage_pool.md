@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（GORMモデル完全同期・SQLite3 DDL・10大インデックス最適化・WALモード競合制御定義）
 
-**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints.md) | [📚 目次 (Home)](Home.md) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4.md)
+**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints) | [📚 目次 (Home)](Home) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4)
 
 --------------------------------------------------------------------------------
 
@@ -208,4 +208,4 @@ func InitDatabase(dbPath string) *gorm.DB {
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints.md) | [📚 目次 (Home)](Home.md) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4.md)
+**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints) | [📚 目次 (Home)](Home) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4)

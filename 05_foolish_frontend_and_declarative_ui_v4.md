@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（Dumb UI一般化・シグナル・UDF原則、設定管理系コンポーネント、SVGプレースホルダーフィラー出し分け・3段階メディアステータス表示、外部プラグイン統合規約、汎用ルーター）  
 
-**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool.md) | [📚 目次 (Home)](Home.md) | [次の章: 第6章：ミドルウェア層（Middleware Hub & Proxy） →](06_thick_middleware_and_proxy_v4.md)
+**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool) | [📚 目次 (Home)](Home) | [次の章: 第6章：ミドルウェア層（Middleware Hub & Proxy） →](06_thick_middleware_and_proxy_v4)
 
 --------------------------------------------------------------------------------
 
@@ -291,4 +291,4 @@ Dumbコンポーネントが、1ファイル100行以下のルールを守りな
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool.md) | [📚 目次 (Home)](Home.md) | [次の章: 第6章：ミドルウェア層（Middleware Hub & Proxy） →](06_thick_middleware_and_proxy_v4.md)
+**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool) | [📚 目次 (Home)](Home) | [次の章: 第6章：ミドルウェア層（Middleware Hub & Proxy） →](06_thick_middleware_and_proxy_v4)

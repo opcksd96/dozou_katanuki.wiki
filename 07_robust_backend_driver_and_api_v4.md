@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（GORMモデル完全一般化・多言語事前翻訳カラム・:9998プロキシ仕様の第6章完全移管・純粋ストレージドライバ純化）  
 
-**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2.md)
+**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4) | [📚 目次 (Home)](Home) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2)
 
 ---
 
@@ -326,4 +326,4 @@ Python非常駐サイドカー（Mutator）または手動WARCインポートバ
 
 ---
 
-**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2.md)
+**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4) | [📚 目次 (Home)](Home) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2)

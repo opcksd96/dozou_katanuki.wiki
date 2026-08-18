@@ -5,7 +5,7 @@
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（5層UDF・バインドIP分離・ポート9998・Mermaid接続マップ統合）
 
-**Navigation** : [← DocWiki ポータル](Home.md) | [📚 目次 (Home)](Home.md) | [次の章: 第2章：外部サービスの概要とサルベージ技術 →](02_external_services_and_salvage.md)
+**Navigation** : [← DocWiki ポータル](Home) | [📚 目次 (Home)](Home) | [次の章: 第2章：外部サービスの概要とサルベージ技術 →](02_external_services_and_salvage)
 
 --------------------------------------------------------------------------------
 
@@ -124,4 +124,4 @@ flowchart TD
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← DocWiki ポータル](Home.md) | [📚 目次 (Home)](Home.md) | [次の章: 第2章：外部サービスの概要とサルベージ技術 →](02_external_services_and_salvage.md)
+**Navigation** : [← DocWiki ポータル](Home) | [📚 目次 (Home)](Home) | [次の章: 第2章：外部サービスの概要とサルベージ技術 →](02_external_services_and_salvage)

@@ -125,4 +125,96 @@ AIエージェントによるハルシネーション（暴走・デグレード
 
 --------------------------------------------------------------------------------
 
+## 11.7 公式ドキュメント・リンク集 (Official Documentation)
+
+> プロジェクトで採用した技術の公式ドキュメントを一覧にまとめています。
+> バージョン固有の情報はリンク先で最新情報を確認してください。
+
+### 🟦 プログラミング言語 (Languages)
+
+| 技術 | バージョン | 公式リンク |
+| ------ | ------ | ------ |
+| **Go** | 1.22+ | [go.dev/doc](https://go.dev/doc/) |
+| **Go — net/http パッケージ** | stdlib | [pkg.go.dev/net/http](https://pkg.go.dev/net/http) |
+| **TypeScript** | 5.x | [typescriptlang.org/docs](https://www.typescriptlang.org/docs/) |
+| **Python** | 3.10+ | [docs.python.org/3](https://docs.python.org/3/) |
+| **SQLite3** | 3.x | [sqlite.org/docs](https://www.sqlite.org/docs.html) |
+
+---
+
+### 🟩 フロントエンド (Frontend)
+
+| 技術 | バージョン | 公式リンク |
+| ------ | ------ | ------ |
+| **Vue 3** | 3.5.x | [vuejs.org/guide](https://vuejs.org/guide/introduction.html) |
+| **Vue — Composition API** | 3.x | [vuejs.org/api/composition-api](https://vuejs.org/api/composition-api-setup.html) |
+| **Vue Router** | 4.x | [router.vuejs.org](https://router.vuejs.org/) |
+| **Vite** | 8.x | [vite.dev/guide](https://vite.dev/guide/) |
+| **Tailwind CSS** | 3.x | [tailwindcss.com/docs](https://tailwindcss.com/docs/installation) |
+| **hls.js** | latest | [github.com/video-dev/hls.js](https://github.com/video-dev/hls.js) |
+| **Plyr** | latest | [plyr.io](https://plyr.io/) / [github.com/sampotts/plyr](https://github.com/sampotts/plyr) |
+| **Lucide Vue Next** | latest | [lucide.dev/guide/packages/lucide-vue-next](https://lucide.dev/guide/packages/lucide-vue-next) |
+| **Lodash-es** (`get`) | latest | [lodash.com/docs#get](https://lodash.com/docs/4.17.15#get) |
+| **js-yaml** | latest | [github.com/nodeca/js-yaml](https://github.com/nodeca/js-yaml) |
+
+---
+
+### 🟧 バックエンド / Go ライブラリ (Backend / Go)
+
+| 技術 | バージョン | 公式リンク |
+| ------ | ------ | ------ |
+| **GORM v2** | v2.x | [gorm.io/docs](https://gorm.io/docs/) |
+| **GORM — SQLite ドライバ** | v2.x | [gorm.io/driver/sqlite](https://gorm.io/docs/connecting_to_the_database.html#SQLite) |
+| **go-sqlite3** | latest | [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) |
+
+---
+
+### 🟨 Python サイドカー ライブラリ (Python Sidecar)
+
+| 技術 | バージョン | 公式リンク |
+| ------ | ------ | ------ |
+| **warcio** | latest | [github.com/webrecorder/warcio](https://github.com/webrecorder/warcio) |
+| **requests** | 2.x | [docs.python-requests.org](https://docs.python-requests.org/en/latest/) |
+| **gql** (Python GraphQL Client) | 3.x | [gql.readthedocs.io](https://gql.readthedocs.io/en/latest/) |
+
+---
+
+### 📦 外部連携アプリケーション (External Applications)
+
+| アプリ | 役割 | 公式リンク |
+| ------ | ------ | ------ |
+| **Stashapp** | メディアサーバー（HLS配信・重複排除） | [stashapp.cc](https://stashapp.cc/) / [github.com/stashapp/stash](https://github.com/stashapp/stash) |
+| **Stashapp — GraphQL API** | インジェクション・UUID回収 | [github.com/stashapp/stash/blob/develop/graphql/schema](https://github.com/stashapp/stash/tree/develop/graphql/schema) |
+| **Motrix** | GUI ダウンロードマネージャー（Aria2 内蔵） | [motrix.app](https://motrix.app/) / [github.com/agalwood/Motrix](https://github.com/agalwood/Motrix) |
+| **Aria2** | マルチセッション高速ダウンローダー CLI | [aria2.github.io](https://aria2.github.io/) |
+| **Aria2 — JSON-RPC** | RPC プロトコル仕様（:6800） | [aria2.github.io/manual/en/html/aria2c.html#rpc-interface](https://aria2.github.io/manual/en/html/aria2c.html#rpc-interface) |
+
+---
+
+### 🌐 外部 Web サービス / API (Web Services)
+
+| サービス | 概要 | 公式リンク |
+| ------ | ------ | ------ |
+| **Internet Archive Wayback Machine** | 過去スナップショット検索・取得 | [archive.org/web](https://archive.org/web/) |
+| **Wayback CDX Server API** | スナップショットインデックス高速走査 | [github.com/internetarchive/wayback/tree/master/wayback-cdx-server](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) |
+| **Wayback CDX API ドキュメント** | クエリパラメータ詳細 | [web.archive.org/web/cdx/search](https://web.archive.org/cdx/search/cdx?url=example.com&output=json&limit=1) |
+| **Memento Protocol (RFC 7089)** | 時間折協プロトコル仕様 | [RFC 7089 — IETF](https://datatracker.ietf.org/doc/html/rfc7089) / [timetravel.mementoweb.org](http://timetravel.mementoweb.org/) |
+| **Memento Timemap API** | タイムマップ取得エンドポイント | [mementoweb.org/guide/api](http://mementoweb.org/guide/api/) |
+| **DeepL API** | 機械翻訳（ja/en/zh 事前キャッシュ） | [developers.deepl.com/docs](https://developers.deepl.com/docs) |
+| **DeepL API — Python SDK** | Python クライアントライブラリ | [github.com/DeepLcom/deepl-python](https://github.com/DeepLcom/deepl-python) |
+
+---
+
+### 📐 標準規格 / プロトコル (Standards & Protocols)
+
+| 規格 | 概要 | 公式リンク |
+| ------ | ------ | ------ |
+| **WARC (ISO 28500)** | Webアーカイブコンテナ形式 | [iipc.github.io/warc-specifications](https://iipc.github.io/warc-specifications/) |
+| **HLS — HTTP Live Streaming** | Apple HLS 仕様（RFC 8216） | [RFC 8216 — IETF](https://datatracker.ietf.org/doc/html/rfc8216) |
+| **JSON Schema Draft 7** | config.json スキーマ検証規格 | [json-schema.org/draft-07](https://json-schema.org/specification-links.html#draft-7) |
+| **GraphQL** | APIクエリ言語仕様 | [graphql.org/learn](https://graphql.org/learn/) |
+| **SQLite WAL モード** | Write-Ahead Logging 仕様 | [sqlite.org/wal](https://www.sqlite.org/wal.html) |
+
+---
+
 **Navigation** : [← 前の章: 第10章：システム管理・設定・保守](10_admin_board_and_governance_v5) | [📚 目次 (Home)](Home) | [DocWiki ポータルへ戻る →](Home)

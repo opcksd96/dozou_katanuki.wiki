@@ -27,21 +27,30 @@
 *   下流のコンポーネントがPropsや共有状態を直接書き換える「双方向データバインディングによる暗黙的な状態破壊」を完全に禁止します [37]。
 *   ユーザー操作（クリック、スクロール、トグル等）は、すべて「イベント（Action）」として上流の Composable または Skin Controller へ通知され、APIリクエストを介して状態（シグナル）が更新された後、再び新しいProps（`RenderTree`）としてViewへ一方向に流れます [37]。
 
-```
-                       [ ユーザー操作 (Event / Action) ]
-                                     │
-                                     ▼
- ┌────────────────────────────────────────────────────────────────────────┐
- │ 1. Stateless Pure View (components/*.vue)                              │
- │  - Dumb UI, 宣言型レンダリング, Props（RenderTree）を受け取るだけ       │
- └───────────────────▲─────────────────────────────┬──────────────────────┘
-                     │ (UDF: 一方向データフェッチ)   │ (Event / Action 発火)
-                     │                             ▼
- ┌───────────────────┴────────────────────────────────────────────────────┐
- │ 2. State & Signal Composable (composables/*.ts)                        │
- │  - Vue 3 ref/reactive (シグナルベース状態管理)                          │
- │  - 外部 API (:5175) からデータを取得, View へ一方向（Top-to-Bottom）配信│
- └────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    classDef view fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px,color:#01579b;
+    classDef state fill:#e8f5e9,stroke:#4caf50,stroke-width:2px,color:#1b5e20;
+    classDef middleware fill:#fff3e0,stroke:#ff9800,stroke-width:2px,color:#e65100;
+
+    User((ユーザー操作))
+    
+    subgraph Frontend ["Frontend (Vue 3.5 / :5173)"]
+        direction TB
+        View["Stateless Pure View<br/>(components/*.vue)"]:::view
+        State["State & Signal<br/>(composables/*.ts)"]:::state
+    end
+    
+    Middleware["Middleware Hub<br/>(Go :5175)"]:::middleware
+
+    %% イベントの吸い上げ
+    User -->|"クリック / スクロール"| View
+    View -->|"Action / Event"| State
+    
+    %% データのフェッチと供給
+    State -->|"API Request"| Middleware
+    Middleware -->|"RenderTree 構造体"| State
+    State -->|"Props (一方向データバインド)"| View
 ```
 
 ---

@@ -159,16 +159,30 @@ renderTree.Content = map[string]string{
 ミドルウェア層は、各プラットフォーム固有の差異を1つのディレクトリに密閉する **「統合プラグイン（Unified Plugin Package）」** のロード・配信を司る管理ファームウェアであると同時に、Python 非常駐サイドカープロセスを安全に起動・管理する **ジョブオーケストレーター** です [50, 56]。
 
 ```mermaid
-flowchart TD
-    subgraph Middleware [Go Middleware :5175]
-        Factory["PluginFactory (sync.Map)<br>Go レンダープラグイン管理"]
-        Gateway["Skin Delivery Gateway<br>layout.yaml / design.css / controller.js 配信"]
-        JobCtrl["JobController<br>Python プロセス管理 (最大並行数1)"]
+flowchart LR
+    classDef front fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px;
+    classDef mid fill:#fff3e0,stroke:#ff9800,stroke-width:2px;
+    classDef core fill:#fce4ec,stroke:#e91e63,stroke-width:2px;
+    classDef stash fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px;
+
+    Frontend["Frontend View<br/>(:5173)"]:::front
+
+    subgraph GoMiddleware ["Go Middleware Layer"]
+        direction TB
+        Hub["Middleware Core<br/>(:5175)"]:::mid
+        Proxy["Stash Side Loader<br/>(:9998 Reverse Proxy)"]:::mid
     end
-    
-    Vue["Frontend (Vue 3)"] -->|"GET /api/plugins/.../skin/*"| Gateway
-    JobCtrl -->|"exec.CommandContext (非同期キック)"| Python["Python サイドカー (main.py)"]
-    Python -->|"stdout (PROGRESS:)"| JobCtrl
+
+    CoreAPI["Core API Driver<br/>(:5176)"]:::core
+    Stash["Stashapp Server<br/>(:9999)"]:::stash
+
+    %% フロントからのアクセスフロー
+    Frontend -->|"GET /api/render<br/>(タイムライン要求)"| Hub
+    Frontend -->|"GET /stash-proxy/...<br/>(メディア・ストリーム要求)"| Proxy
+
+    %% バックエンドへの中継フロー
+    Hub -->|"API中継 / データデコレーション<br/>(127.0.0.1)"| CoreAPI
+    Proxy -->|"CORSヘッダー強制上書き<br/>(127.0.0.1)"| Stash
 ```
 
 ### 1. レンダープラグイン（`RendererPlugin`）ロードと Plugin Factory

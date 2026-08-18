@@ -38,64 +38,78 @@ Wails (Go) を中核骨格とし、メディアサーバーである Stash を�
 *   **Wails AssetHandler** : フロントエンド（Vueアセット）のロードおよび Stash の画像・動画配信（`/scene/...`, `/image/...`）を、ポートを一切開けずにメモリ内部のカスタムハンドラーでインターセプトし、安全にリバースプロキシ中継します [3, 67]。
 *   **Stash 内部ポート** : `stash.exe` が内部的に起動するポート（デフォルト `:9999`）は、Wails側のプロセス管理下で厳重に秘匿され、外部LANや一般ブラウザからの直接アクセスは遮断されます [67]。
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as ユーザー
+    participant UI as Presentation (Vue 3.5)
+    participant Go as Wails Go Backend
+    participant Py as Python Sidecar
+    participant Stash as Stash Server (stash.exe)
+
+    note over UI, Stash: 【日常操作・メディア表示フロー】
+    UI->>Go: アセット要求 (/scene/..., /image/...)
+    Go->>Stash: AssetHandlerでメモリ内中継 (ポート非開放)
+    Stash-->>Go: メディアストリーム返却
+    Go-->>UI: 高速描画 (シグナルベース)
+
+    note over UI, Stash: 【サルベージフロー (オンデマンド実行)】
+    UI->>Go: サルベージ開始要求 (Wails Bind)
+    Go->>Py: 直接プロセスキック
+    Py->>Stash: GraphQLインジェクション
+    Stash-->>Py: 完了通知
+    Py-->>Go: 処理結果をGo APIへ連携 (DBへUpsert)
+    
+    note over User, Stash: 【ライフサイクル終了・強制道連れフロー】
+    User->>UI: アプリケーション終了 (❌ボタンまたはpanic)
+    UI->>Go: OnShutdown イベント発火
+    Go->>Stash: 強制終了発行 (taskkill /F /T /PID)
+    note right of Stash: ゾンビプロセス化を完全防止
+    Go-->>User: プロセス完全終了
+```
+
 ##### 2. 内部通信ネットワーク構造マップ (Mermaid Diagram)
 
 ```mermaid
-flowchart TD
-    %% スタイルクラス定義
+flowchart LR
     classDef wails fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px,color:#01579b;
     classDef private fill:#ffebee,stroke:#f44336,stroke-width:2px,color:#b71c1c;
-    classDef sidecar fill:#fff3e0,stroke:#ff9800,stroke-width:2px,color:#e65100;
     classDef storage fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,color:#4a148c;
 
-    %% 境界サブグラフ
-    subgraph WailsContainer ["【Wails(Go) キメラデスクトップアプリケーション / ポート非開放】"]
+    subgraph SSOT ["同一ディレクトリ 3点セット (SSOT)"]
         direction TB
-        Frontend["1. Frontend UI<br/>Wails Window / Vue 3"]
+        EXE["1. dozou_katanuki.exe<br/>(Wails/Stash内包)"]:::wails
+        DB[("2. archive.db<br/>(SQLite3 / WAL)")]:::storage
+        CONF["3. config.json"]:::storage
+    end
+
+    subgraph WailsApp ["Wails キメラアプリケーション (ポート非開放)"]
+        direction TB
+        UI["Presentation<br/>(Vue 3.5 / Stateless UI)"]:::wails
         
-        subgraph WailsCore ["Wails Go Backend (頭脳)"]
-            AssetHandler["2. Wails AssetHandler<br/>メモリ内リバースプロキシ"]
-            GoBind["3. Wails Go Bind<br/>API / Controller"]
-            ProcessManager["4. Process Manager<br/>stash.exe / Python 制御"]
-        end
-
-        subgraph PrivateProcess ["閉塞・内包プロセス領域"]
-            StashServer[("(5. Stash Server<br/>stash.exe / C++)")]
-            
-            subgraph PythonSidecar ["6. Python Salvage Sidecar"]
-                Sidecar_Main["main.py / Dispatcher"]
-                Sidecar_Parser["parsers/"]
-                Sidecar_Downloader["downloader.py"]
-                Sidecar_Main --> Sidecar_Parser
-                Sidecar_Main --> Sidecar_Downloader
-            end
-        end
-
-        subgraph StorageLayer ["7. Storage Layer"]
-            SQLite3[("(archive.db<br/>SQLite3 / WAL)")]
+        subgraph GoBackend ["Hybrid Backend (Go)"]
+            direction LR
+            GoBind["Go Bind API<br/>(Local RPC)"]:::wails
+            Asset["AssetHandler<br/>(メモリ内プロキシ)"]:::wails
+            ProcMgr["Process Controller<br/>(監視・道連れ)"]:::wails
         end
     end
 
-    class Frontend,WailsCore,AssetHandler,GoBind,ProcessManager wails;
-    class StashServer,PrivateProcess private;
-    class Sidecar_Main,Sidecar_Parser,Sidecar_Downloader sidecar;
-    class SQLite3,StorageLayer storage;
+    subgraph InternalProcess ["閉塞・内包プロセス領域"]
+        direction TB
+        PySidecar["Salvage Sidecar<br/>(Python 3.10+)"]:::private
+        Stash[("Stash Server<br/>(stash.exe)")]:::private
+    end
 
-    %% --- データ＆制御フローラインの定義 ---
-    Frontend -->|1. Wails Bind経由の関数呼び出し| GoBind
-    GoBind -->|2. GORM経由クエリ| SQLite3
-    GoBind -->|3. RenderTree変換データ返却| Frontend
-
-    Frontend -->|4. メディア・リソース要求| AssetHandler
-    AssetHandler -->|5. ポートを開放せずメモリ内転送| StashServer
-
-    GoBind -->|6. 非同期OSサブプロセス起動| Sidecar_Main
-    Sidecar_Parser -->|7. 共通中間JSONをGo APIにポスト| GoBind
-    GoBind -->|8. 冪等Upsert| SQLite3
-    Sidecar_Downloader -->|9. GraphQLインジェクション| StashServer
-    Sidecar_Downloader -->|10. 成功Stash ID書き戻し| GoBind
-
-    ProcessManager -->|11. ライフサイクル監視 / 終了時タスクキル| StashServer
+    %% 関係性の定義
+    EXE -.->|実行| WailsApp
+    UI <-->|Wails Bind| GoBind
+    UI -->|メディア要求| Asset
+    GoBind -->|プロセスキック| PySidecar
+    GoBind <-->|メタデータクエリ| DB
+    Asset -.->|安全な中継| Stash
+    ProcMgr -.->|Taskkill制御| Stash
+    PySidecar -->|GraphQL通信| Stash
 ```
 
 ---

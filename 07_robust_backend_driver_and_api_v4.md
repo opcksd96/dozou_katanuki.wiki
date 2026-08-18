@@ -1,21 +1,21 @@
-### 第7章：ドライバー層（Core Backend & Data Abstraction）
+# 第7章：ドライバー層（Core Backend & Data Abstraction）
 **プロジェクト名** : dozou_katanuki (SNS Timeline, Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-DRIVER-001  
 **バージョン** : 3.5.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（GORMモデル完全一般化・多言語事前翻訳カラム・:9998プロキシ仕様の第6章完全移管・純粋ストレージドライバ純化）  
 
-**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v3.md) | [📚 目次 (Home)](README.md) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2.md)
+**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2.md)
 
 ---
 
-#### 7.1 ドライバー層の構造と役割・責務
+## 7.1 ドライバー層の構造と役割・責務
 
 ドライバー層（Core Backend Layer）は、ポート **:5176** (Core Backend API) で常時稼働する、Go製システムの中核データベースおよび物理メディアハンドラカプセル化レイヤーです [2, 3]。
 
 本レイヤーは、データの永続化を担う **SQLite3（接続論理名: ArchiveDB、ファイル名: `archive.db`）** [4.1] および大容量バイナリ保全を担う **Stashapp**（:9999） [2.4] への低レベルな物理I/Oアクセスをカプセル化（抽象化）し、上位レイヤー（Middleware Hub :5175）および外部ツール（Pythonサイドカー）に対して型安全かつ一意なデータ書き込み/読み込みプロトコル（REST API 契約）を提供します [2, 14, 61]。
 
-##### 1. ドライバー層の主要な責務
+### 1. ドライバー層の主要な責務
 *   **共通中間JSON (Unified Normalized JSON) の完全受入と冪等な一括登録 (POST /api/articles)** [61, 66]：
     *   Python非常駐サイドカー（Mutator）から `POST /api/articles` 経由で送信される共通中間表現JSONを完全にデシリアライズし、トランザクション整合性を担保して ArchiveDB へUpsert（更新・挿入）します [61, 66]。
 *   **GORMによるデータモデル抽象化 (DBMSの完全隠蔽)** [61]：
@@ -25,7 +25,7 @@
 *   **Stashapp UUID の自動紐付け（Reconciliation）と GORM 書き戻し** [15, 61]：
     *   メディアテーブルの `stash_scene_id` や `stash_image_id` を回収し、SQLite3 に書き戻すための自動バインドAPI（`POST /api/articles/bind-media`）の提供 [15, 61, 66]。
 
-##### 2. 厳格な禁止事項 (ハルシネーション・暴走防止)
+### 2. 厳格な禁止事項 (ハルシネーション・暴走防止)
 *   **UIプレゼンテーション要素・表示用スキン仕様（layout.yaml）への一切の関与禁止** [23, 62]：
     *   ドライバー層は純粋な「データアクセス（GORM / I/O）」に100%徹する必要があります [23, 62]。各SNS固有の表示レイアウトのパースや、スキンプラグインの配信エンドポイント、フロント用描画状態（CSS/JS）の制御を行ってはなりません [23, 62]。これらはすべて第2層（Middleware Hub）の責務です [23, 62]。
 *   **CORSリバースプロキシ中継仕様（ポート :9998）の完全排除（第6章へ移管）** [68]：
@@ -36,7 +36,7 @@
 
 ---
 
-#### 7.2 データベース書き込み(POST)トランザクション ＆ リレーション解決シーケンス
+## 7.2 データベース書き込み(POST)トランザクション ＆ リレーション解決シーケンス
 
 Python非常駐サイドカーの Mutator が、解析および多言語事前翻訳に成功した共通中間JSONを `POST /api/articles` に送信した際の、Core Backend (:5176) 内部のトランザクションシーケンスを以下に示します [63, 66]。
 
@@ -78,7 +78,7 @@ sequenceDiagram
 
 ---
 
-#### 7.3 GORM モデル定義 (GORM Models Schema & Structs)
+## 7.3 GORM モデル定義 (GORM Models Schema & Structs)
 
 データベース `archive.db` と完全マッピングされ、GORMによる自動マイグレーションに対応した、型安全なGo構造体定義です [2, 14, 105]。
 
@@ -169,11 +169,11 @@ type Whitelist struct {
 
 ---
 
-#### 7.4 アバター保全 ＆ 3桁ナンバリング世代管理ロジック
+## 7.4 アバター保全 ＆ 3桁ナンバリング世代管理ロジック
 
 本システムでは、外部SNSサーバーの凍結や削除、ネットワーク非接続状態（オフライン）でもアバター画像が「破れたイメージ」として非表示になるのを防ぐため、**「アバター保全・3桁ナンバリング世代管理（Avatar Gen Resolution）」**をバックエンドGORMモデル層において監査・解決します [46, 86]。
 
-##### 1. 新規インポート(POST)時の世代判定と自動ナンバリング
+### 1. 新規インポート(POST)時の世代判定と自動ナンバリング
 `POST /api/articles` のトランザクション中、GORMフックまたはCRUDメソッド（`article.go`）において以下のアバター履歴の比較監査を自動実行します [64, 66]。
 
 *   **監査フロー**:
@@ -188,7 +188,7 @@ type Whitelist struct {
         *   アバターURLが前回の記録と完全に一致する場合：
             *   ➔ 履歴レコードは追加せず、最終観測日時（`Account.UpdatedAt`）のみを更新します [64]。
 
-##### 2. データフェッチ(GET)時の仮想アバターキーの解決
+### 2. データフェッチ(GET)時の仮想アバターキーの解決
 ミドルウェア（Go :5175）または管理画面が `GET /api/account` や `GET /api/articles` を呼び出した際、バックエンド（Core Backend）は Account 構造体に対して、以下のロジックでアバター表示用キーを自動解決して返却します [65]。
 
 *   **Go解決コード（イメージ）**:
@@ -211,9 +211,9 @@ type Whitelist struct {
 
 ---
 
-#### 7.5 API エンドポイント詳細仕様
+## 7.5 API エンドポイント詳細仕様
 
-##### 1. POST /api/articles (共通中間JSONの書き込み・Upsert)
+### 1. POST /api/articles (共通中間JSONの書き込み・Upsert)
 Python非常駐サイドカー（Mutator）または手動WARCインポートバッチが、共通中間JSONをデータベースに冪等にUpsert登録するための書き込み専用エンドポイントです [66]。
 *   **Method**: `POST`
 *   **URI**: `/api/articles`
@@ -233,7 +233,7 @@ Python非常駐サイドカー（Mutator）または手動WARCインポートバ
     }
     ```
 
-##### 2. GET /api/articles (投稿タイムライン取得 - ページネーション)
+### 2. GET /api/articles (投稿タイムライン取得 - ページネーション)
 特定アカウントまたは統合タイムライン（`all`）の投稿を、指定されたフィルタ条件と Limit/Offset に基づいて時系列に高速取得します [67]。
 *   **Method**: `GET`
 *   **URI**: `/api/articles`
@@ -306,7 +306,7 @@ Python非常駐サイドカー（Mutator）または手動WARCインポートバ
     ]
     ```
 
-##### 3. GET /api/account (単一アカウント詳細取得)
+### 3. GET /api/account (単一アカウント詳細取得)
 指定された numeric_id のアカウントプロフィール情報を取得します。`account_profile_history` の最新観測レコード（表示名やBioなど）が自動でマージ解決されます [42, 68]。
 *   **Method**: `GET`
 *   **URI**: `/api/account`
@@ -326,4 +326,4 @@ Python非常駐サイドカー（Mutator）または手動WARCインポートバ
 
 ---
 
-**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v3.md) | [📚 目次 (Home)](README.md) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2.md)
+**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2.md)

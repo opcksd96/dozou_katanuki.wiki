@@ -1,15 +1,15 @@
-### 第4章：データベース設計と仮想ストレージプール (Database Design & Virtual Storage Pool)
+# 第4章：データベース設計と仮想ストレージプール (Database Design & Virtual Storage Pool)
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-DATABASE-001  
 **バージョン** : 3.0.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（GORMモデル完全同期・SQLite3 DDL・10大インデックス最適化・WALモード競合制御定義）
 
-**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints.md) | [📚 目次 (Home)](README.md) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4.md)
+**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints.md) | [📚 目次 (Home)](Home.md) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4.md)
 
 --------------------------------------------------------------------------------
 
-#### 4.1 概要とデータ構造の整合性
+## 4.1 概要とデータ構造の整合性
 本システムの中核永続化層（第5層：Storage & Media）は、極めて軽量かつ自己完結型なリレーショナルデータベースである **SQLite3** と、大容量バイナリの重複排除・トランスコード・HLS配信を担当する **Stashapp** の2つの独立した仮想ストレージプールで構成されています [2, 14]。
 
 この2つを繋ぐ唯一の架け橋（バインド関係）は、SQLite3 の `media` テーブルに保存される Stash 側の UUID（`stash_scene_id`、`stash_image_id`）のみです [15, 52]。
@@ -17,7 +17,7 @@
 
 ---
 
-#### 4.2 実稼働 SQLite3 スキーマ定義 (DDL)
+## 4.2 実稼働 SQLite3 スキーマ定義 (DDL)
 実稼働マスターデータベース（`archive.db`）をクリーンビルド・再構築する際の、ANSI規格およびSQLite3方言に準拠した厳格な物理DDL（データ定義言語）仕様です [4, 15]。
 
 GORMによる `AutoMigrate` [17] の実行時、このスキーマおよび各種制約（外部キー、NULL許容、ユニークインデックス）が完全自動で整合展開されます。
@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS whitelist (
 
 ---
 
-#### 4.3 高速化インデックス定義 (10 Optimizations)
+## 4.3 高速化インデックス定義 (10 Optimizations)
 ローカルでの無限スクロール描画、会話スレッドの逆引き走査、およびStashappのUUIDとのバインド突合処理において、**ミリ秒単位のゼロレイテンシレスポンス**を100%保証するため、以下の10大インデックスを厳格に適用します [16, 58]。
 
 ```sql
@@ -138,17 +138,17 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_media_stash_image ON media(stash_image_id)
 
 ---
 
-#### 4.4 WAL (Write-Ahead Logging) モードと同時実行制御仕様
+## 4.4 WAL (Write-Ahead Logging) モードと同時実行制御仕様
 本システムは、データベース接続の開始時に必ず **WAL（Write-Ahead Logging）モード** を有効化します [16]。
 これは、ローカルのマルチプロセス・マルチスレッド環境における「非ブロッキングUDFデータフロー」を成立させる上での絶対的な要件です [16, 43]。
 
-##### 1. なぜ WAL モードなのか？（非ブロッキング読み込み）
+### 1. なぜ WAL モードなのか？（非ブロッキング読み込み）
 *   **読み込み・書き込みの完全非衝突** [16]：
     Python非常駐サイドカー（Mutator）がバックグラウンドで何万行もの投稿・メディアデータをデータベースに一括インジェクション（`POST /api/posts`）して排他ロックをかけている最中であっても、フロントエンド（Vue 3）からのタイムラインフェッチ（`GET /api/posts`）は、**1ミリ秒のブロッキング（遅延）もなく同時に実行可能**です [16]。
 *   **R/W スループットの飛躍的向上**：
     実データベースファイル（`archive.db`）を直接ロックして書き換えるのではなく、高速な追記専用のログファイル（`archive.db-wal`）を仲介するため、HDD/SSD等のI/O負荷を極限まで低減し、インポート処理の時間を 1/10 以下に圧縮します。
 
-##### 2. Go（GORM）におけるWAL接続初期化コード規約
+### 2. Go（GORM）におけるWAL接続初期化コード規約
 Core Backend のデータベース接続プール初期化時、必ず以下の `PRAGMA` 設定を実行することを義務付けます。
 
 ```go
@@ -196,7 +196,7 @@ func InitDatabase(dbPath string) *gorm.DB {
 
 ---
 
-#### 4.5 仮想アバター ＆ Stash メディアプール物理分離規約のDB的意義
+## 4.5 仮想アバター ＆ Stash メディアプール物理分離規約のDB的意義
 本システムにおける「仮想アバターリゾルバ」および「Stashとアバターの完全物理分離（Avatar Isolation Policy）」は、データベース構造的にも極めてクリーンな状態を保つために設計されました [15, 69]。
 
 1.  **アバター情報の「オリジナル原本」と「表示用仮想キー」の同居** [15, 67]：
@@ -208,4 +208,4 @@ func InitDatabase(dbPath string) *gorm.DB {
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints.md) | [📚 目次 (Home)](README.md) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4.md)
+**Navigation** : [← 前の章: 第3章：実装規約・制約原則](03_implementation_principles_and_constraints.md) | [📚 目次 (Home)](Home.md) | [次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →](05_foolish_frontend_and_declarative_ui_v4.md)

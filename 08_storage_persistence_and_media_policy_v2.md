@@ -1,15 +1,15 @@
-### 第8章：ローカルストレージ保全とメディアポリシー (Storage Persistence & Media Policy)
+# 第8章：ローカルストレージ保全とメディアポリシー (Storage Persistence & Media Policy)
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-STORAGE-001  
 **バージョン** : 3.1.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（アバター露出隠蔽・3桁世代リゾルバ・Stash完全分離統合・クレンジングアルゴリズム詳細化）
 
-**Navigation** : [← 前の章: 第7章：ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4.md) | [📚 目次 (Home)](README.md) | [次の章: 第9章：プラグインアーキテクチャとサイドカー →](09_plugin_architecture_and_sidecar_v3.md)
+**Navigation** : [← 前の章: 第7章：ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第9章：プラグインアーキテクチャとサイドカー →](09_plugin_architecture_and_sidecar_v3.md)
 
 --------------------------------------------------------------------------------
 
-#### 8.1 概要と物理永続化ストレージ階層マップの厳格定義
+## 8.1 概要と物理永続化ストレージ階層マップの厳格定義
 本システムは、日本の著作権法第30条（私的使用のための複製）を厳格に遵守したローカル完結型アーカイブとして、Wayback Machineや手動インポートされたWARCコンテナからサルベージしたメディア（高解像度動画・画像・アバター等）を永続的に保全・ストリーミングします。
 
 システム全体の物理ストレージプールは、以下の**「作品（本編）メディア」「アバター＆UIアセット」「原本ダンプ（DR用）」**の3つの独立した配置ルールに完全隔離され、ディレクトリ衝突を100%防止する構造に統制されます。
@@ -54,7 +54,7 @@ graph TD
     style SQLite3 fill:#fff3e0,stroke:#ff9800,stroke-width:2px
 ```
 
-##### 物理ストレージ階層およびマッピング設計
+### 物理ストレージ階層およびマッピング設計
 一元設定ファイル `config.json` に設定された基準パスをルートとして、以下の物理マッピングが自動適用されます。
 *   `{storage_root}/stash/`（Stashappの作品監視ディレクトリ / Stash Library）
     *   `scenes/{platform}/{username}/` : 本編動画・GIFアニメーション実ファイル（例: `eb7ymRi-pfsx5FJH.mp4`）
@@ -67,16 +67,16 @@ graph TD
 
 --------------------------------------------------------------------------------
 
-#### 8.2 URL BaseName 命名原則と拡張子クレンジングアルゴリズム
+## 8.2 URL BaseName 命名原則と拡張子クレンジングアルゴリズム
 スクレイパー（Python）、Core Backend（Go）、Stashapp（C++）、およびフロントエンド（Vue 3）間でアセットの同一性を \\(O(1)\\) で照合・追跡するため、**「オリジナルのアセット取得URLの末尾（BaseName）をそのまま物理ファイル名および media_id とする」**原則を厳格に適用します。
 
-##### 1. なぜURL BaseNameなのか？
+### 1. なぜURL BaseNameなのか？
 *   **キャッシュ判定の高速化**：
     Wayback Machineや本家SNSのCDNからメディアをダウンロードする際、独自のプレフィックス（例: `{tweet_id}_image.jpg`）でリネームして保存してしまうと、後から「このメディアはすでにローカルに保存済みか？」を照合する際にURLベースでの突合が不可能になり、無駄な再ダウンロードやDBの重複割当が発生します。
 *   **原本性の保証**：
     ファイル名を不変のURL末尾（例: `eb7ymRi-pfsx5FJH.mp4`）に固定しておくことで、データベース再構築（ディザスタリカバリ）時にもメタデータと実ファイルを寸分の狂いもなく1対1で自動再バインド（Reconciliation）できます。
 
-##### 2. 拡張子およびクエリパラメータのクレンジングアルゴリズム (Cleansing Algorithm)
+### 2. 拡張子およびクエリパラメータのクレンジングアルゴリズム (Cleansing Algorithm)
 現実のSNS（特にX/Twitterの画像など）は、`https://pbs.twimg.com/media/F8wZ1abXYAAY7kL?format=jpg&name=orig` のように、末尾に拡張子がなく、クエリパラメータでフォーマットを指定する不規則なURL構造を持ちます。
 これをそのままファイル名として保存するとファイルシステムやWebサーバーで正常に認識されないため、以下の**「URLクレンジングアルゴリズム」**をPythonおよびGoの共通規約として義務付けます。
 
@@ -119,10 +119,10 @@ def clean_media_url_to_basename(url: str) -> tuple[str, str]:
 
 --------------------------------------------------------------------------------
 
-#### 8.3 仮想アバターリゾルバ（0埋め3桁世代管理）とアバター露出隠蔽ポリシー
+## 8.3 仮想アバターリゾルバ（0埋め3桁世代管理）とアバター露出隠蔽ポリシー
 本システムは、外部SNSのサーバー凍結やアカウント削除、ネットワーク非接続環境（完全ローカル）でも、タイムライン上でアバター画像が非表示（破れた画像アイコン）になることを防ぐため、**「アバター露出隠蔽ポリシー（Avatar Cloaking Policy）」**を厳格に適用します。
 
-##### 1. アバター画像「保全・隠蔽・配信」の3レイヤー連携
+### 1. アバター画像「保全・隠蔽・配信」の3レイヤー連携
 生のURLを基礎原本データとして安全に保全しつつ、フロントエンドへは解決済みの完全相対パスのみを露出させます。
 
 1.  **原本の保全 (Pythonサイドカー ➔ SQLite3)**：
@@ -132,7 +132,7 @@ def clean_media_url_to_basename(url: str) -> tuple[str, str]:
     *   実データベースの `accounts`、`account_profile_history` には、生のオリジナルURLをそのまま保存します。
     *   データベース書き込み時、新規アバターURLの変更を検知すると、GORMは自動的に `avatar_seq` をカウントアップし、`account_profile_history` に履歴として安全に永続化します。
 
-##### 2. 世代解決・仮想アバターキーの解決アルゴリズム (GORM BeforeSave フック / Go)
+### 2. 世代解決・仮想アバターキーの解決アルゴリズム (GORM BeforeSave フック / Go)
 Core Backend (:5176) 内における、アバター世代判定と仮想キー解決の具体的なコードロジックです。
 
 ```go
@@ -172,7 +172,7 @@ func (h *AccountProfileHistory) BeforeCreate(tx *gorm.DB) (err error) {
 }
 ```
 
-##### 3. タイムライン表示時のアバター復元アルゴリズム (Middleware Hub :5175)
+### 3. タイムライン表示時のアバター復元アルゴリズム (Middleware Hub :5175)
 タイムライン（`RenderTree`）を構築する際、ミドルウェアは各ツイートの投稿日時（`tweets.created_at`）と、アバターの各世代の観測日時（`account_profile_history.created_at`）を照合します。
 
 $$\text{TargetSeq} = \max \left\{ \text{seq} \mid \text{history.created\_at} \le \text{tweet.created\_at} \right\}$$
@@ -206,12 +206,12 @@ func ResolveAvatarForTweet(tweetCreatedAt time.Time, histories []AccountProfileH
 
 --------------------------------------------------------------------------------
 
-#### 8.4 Stashとアバターの完全物理分離規約 (Avatar Isolation Policy)
+## 8.4 Stashとアバターの完全物理分離規約 (Avatar Isolation Policy)
 Stashapp メディアサーバー（:9999）は、「高解像度の本編作品メディア（Scene/Image）」を管理し、重複排除・トランスコード・HLSストリーミングを提供することに特化したエンジンです。
 
 ここに解像度が低く数も多いプロフィールアバター（アイコン）画像を混入させることは、**「Stashのライブラリ（Scene / Image テーブル）を著しく汚染するスパム行為」**であり、システム設計上、**厳格に禁止（Avatar Isolation Policy）**します。
 
-##### 1. 隔離・パージの徹底
+### 1. 隔離・パージの徹底
 *   **アバター画像の除外**：
     アバター実ファイルはすべて `middleware/assets/{platform}/` に配置され、Stashのメディアスキャン監視フォルダ（`stash/`）の対象から物理的に完全に隔離します。Stash GraphQL APIを叩いてアバター画像を登録する行為は1行たりとも書いてはなりません。
 *   **Stashライブラリのクリーン性維持**：
@@ -219,15 +219,15 @@ Stashapp メディアサーバー（:9999）は、「高解像度の本編作品
 
 --------------------------------------------------------------------------------
 
-#### 8.5 標準タイトル規約とGraphQL逆引き自動バインド処理
+## 8.5 標準タイトル規約とGraphQL逆引き自動バインド処理
 Stashapp 内で動画（Scene）や静止画（Image）を美しく整理し、相互バインド処理の自動化（Reconciliation）をミリ秒単位で高速化するため、Stashにインジェクションする際のメタデータのタイトル（Title）は、以下の標準フォーマットに統一します。
 
-##### 1. 標準タイトル定義フォーマット
+### 1. 標準タイトル定義フォーマット
 $$\text{Title} = \text{\{Platform\} (\\{@Username\\}): \{Type\} \{PostID\}}$$
 *   **実例 (Twitter)** : `X (@msluo14): Tweet 1879382757924868404`
 *   **実例 (Instagram)** : `Instagram (@yike_luo): Post 123456789012345`
 
-##### 2. GraphQL逆引き自動バインドアルゴリズム
+### 2. GraphQL逆引き自動バインドアルゴリズム
 Pythonサイドカー（Downloader）がStashにメディア実ファイルを投入した後、GORMデータベース側へその Stash ID を書き戻すための逆引き自動バインド処理を実行します。
 タイトル文字列から正規表現を用いてメタデータを安全に復元・照合するロジックを以下に規定します。
 
@@ -275,7 +275,7 @@ def reconcile_stash_ids_to_sqlite(core_backend_url: str):
             })
 ```
 
-##### 3. この標準フォーマットがもたらす技術的メリット
+### 3. この標準フォーマットがもたらす技術的メリット
 1.  **自動逆引きマッピングの極大化**：
     Stashのデータベース側から、物理パスやファイル名を直接パースすることなく、タイトル文字列に対して正規表現を適用するだけで、プラットフォーム、ユーザー名、投稿IDを瞬時に特定・紐付けできます。
 2.  **Stash Web UI上での検索効率向上**：
@@ -283,4 +283,4 @@ def reconcile_stash_ids_to_sqlite(core_backend_url: str):
 3.  **マルチプラットフォームの衝突回避**：
     異なるSNSで万が一同じ数値の投稿ID（PostID）がコンフリクトした場合でも、タイトルプレフィックスによって完全に名前空間が分かれるため、リレーションの紐付けエラーが100%防止されます。
 
-**Navigation** : [← 前の章: 第7章：ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4.md) | [📚 目次 (Home)](README.md) | [次の章: 第9章：プラグインアーキテクチャとサイドカー →](09_plugin_architecture_and_sidecar_v3.md)
+**Navigation** : [← 前の章: 第7章：ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4.md) | [📚 目次 (Home)](Home.md) | [次の章: 第9章：プラグインアーキテクチャとサイドカー →](09_plugin_architecture_and_sidecar_v3.md)

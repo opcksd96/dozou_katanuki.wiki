@@ -300,4 +300,5 @@ Dumbコンポーネントが、1ファイル100行以下のルールを守りな
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool) | [📚 目次 (Home)](Home) | [次の章: 第6章：ミドルウェア層（Middleware Hub & Proxy） →](06_thick_middleware_and_proxy_v4)
+**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool) | [📚 目次 (Home)](Home) | [次の章: 第6章 ミドルウェア層（Intelligent Hub & Middleware Architecture） →](06_0_middleware_index)
+

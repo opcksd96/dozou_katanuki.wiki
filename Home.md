@@ -24,7 +24,7 @@
 システム全体を包み込む「外殻（Wails）」の起動・プロセスライフサイクルと、統合管理機構・拡張機構を定義します。
 
 * **[Wails App Shell ＆ 統合管理基盤](10_wails_app_shell_and_governance)**
-  `wails.json` によるアプリ起動制御、ゾンビプロセス防止（`taskkill`強制道連れ）、`config.json` による設定一元化、Admin Board。
+  `wails.json` を軸としたプロセスライフサイクル制御（`taskkill`道連れによるゾンビ化防止）と、統合設定ファイル `config.json` を操作するGUI基盤「Admin Board」の仕様。
 * **[プラグインアーキテクチャとサイドカー](09_plugin_architecture_and_sidecar_v3)**
   レンダリングプラグイン（Go）、Python非常駐サルベージサイドカーパイプライン、Stashインジェクション。
 

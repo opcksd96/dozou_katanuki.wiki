@@ -31,16 +31,16 @@
 ---
 
 ## ⚙️ 【Part 3】 内部システム設計・データモデル (Internal System & Data Flow)
-Wailsの内部（内臓）で稼働する、UIからデータベースまでの具体的なデータフローと各階層の設計を定義します。
+Wailsの内部（内臓）で稼働する、UIからデータベースまでの具体的なデータフローと三層アーキテクチャ（フロントエンド・ミドルウェア・バックエンド）の設計を定義します。
 
 * **[データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool)**
   SQLite3 実稼働DDL完全版、最適化インデックス、コンフリクト監査結果、WALモード運用。
-* **[プレゼンテーション層概論（Foolish Frontend & 宣言型UI）](05_foolish_frontend_and_declarative_ui_v4)**
-  Dumb Component (Stateless Pure View)、Vue 3シグナル活用、Twitter互換URLルーティング、主要型定義（RenderTree）。
-* **[コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_0_middleware_index)**
-  Go Middleware Hub（生データのRenderTree完全構造化）、SPA Fallback、Wails AssetHandlerへの通信移譲、動的ホスト対応。
-* **[ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4)**
-  Go Core Backend + GORM、ArchiveDB 統一メディアURLインターフェース、ページネーション、Stash透過プロキシ。
+* **[フロントエンド層（Foolish Frontend & 宣言型UI）](05_foolish_frontend_and_declarative_ui_v4)**
+  Dumb Component (Stateless Pure View)、Vue 3シグナル活用、アーカイブパスルーティング、主要型定義（RenderTree）。
+* **[ミドルウェア層（Middleware Hub）](06_0_middleware_index)**
+  生データのRenderTree完全構造化、ページネーション制御、アバター仮想URLの解決と世代管理、多言語翻訳テキストのバインドとDOMリンク化。
+* **[バックエンド層（Core Backend API & Driver）](07_robust_backend_driver_and_api_v4)**
+  Go Core Backend + GORM、ArchiveDB 統一メディアURLインターフェース、ローレベルクエリ処理。
 
 ---
 

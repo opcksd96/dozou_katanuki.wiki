@@ -1,127 +1,116 @@
-# 第1章：技術仕様とバックボーン (Technical Specs & Backbone)
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
+[[← DocWiki ポータル|Home]] | [[次の章: 第2章：外部サービスの概要とサルベージ技術 →|02_external_services_and_salvage]]
+
+### 第1章：技術仕様とバックボーン (Technical Specs & Backbone)
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-BACKBONE-001  
-**バージョン** : 3.1.0  
-**作成日** : 2026-08-17  
-**ステータス** : 正式仕様（5層UDF・バインドIP分離・ポート9998・Mermaid接続マップ統合）
+**バージョン** : 4.0.0 (Wailsキメラデスクトップ統合仕様)  
+**作成日** : 2026-08-18  
+**ステータス** : 正式仕様（Wailsインメモリプロキシ・ポート非開放・Stashライフサイクル完全同期）
 
-**Navigation** : [← DocWiki ポータル](Home) | [📚 目次 (Home)](Home) | [次の章: 第2章：外部サービスの概要とサルベージ技術 →](02_external_services_and_salvage)
+---
 
---------------------------------------------------------------------------------
+#### 1.1 プロジェクトの崇高な目的（動態保存・サルベージ）
+公式プラットフォーム（Twitter/X, Instagram, TikTok等）におけるアカウント凍結（BAN）、投稿削除、規約変更によるAPI閉鎖、Webサービス自体の終了などにより、人類のデジタルな足跡や記憶は日々失われています [1]。  
+本プロジェクト **dozou_katanuki** は、失われたアカウントや投稿を **Wayback Machine** や **Aria2** などの外部アーカイブ技術・分散ダウンロード技術を駆使してWebの深淵からサルベージ（救出・復元）し、ローカル環境において当時のタイムラインの質感・レスポンスそのままに**「動態保存（動作可能な状態で永続化）」**することを至上命題としています [1]。将来的には特定のプラットフォームに依存せず、あらゆる SNS に対応可能な「汎用動態保存基盤」を目指します [1]。
 
-## 1.1 プロジェクトの崇高な目的（動態保存・サルベージ）
-公式プラットフォーム（Twitter/X, Instagram, TikTok等）におけるアカウント凍結（BAN）、投稿削除、規約変更によるAPI閉鎖、Webサービス自体の終了などにより、人類のデジタルな足跡や記憶は日々失われています [1]。
+---
 
-本プロジェクト **dozo_katanuki** は、失われたアカウントや投稿を **Wayback Machine** や **Aria2** などの外部アーカイブ技術・分散ダウンロード技術を駆使してWebの深淵からサルベージ（救出・復元）し、ローカル環境において当時のタイムラインの質感・レスポンスそのままに**「動態保存（動作可能な状態で永続化）」**することを至上命題としています [1]。将来的には特定のプラットフォームに依存せず、あらゆる SNS にプラグイン形式で対応可能な「汎用動態保存基盤」を目指します [1]。
+#### 1.2 システムスタックと技術選定
+Wails (Go) を中核骨格とし、メディアサーバーである Stash を完全に内包・プロセス管理する「キメラデスクトップアプリ」アーキテクチャを採用しています [2]。外部ポートを不必要に開放せず、メモリ内で安全に結合された堅牢なデスクトップパッケージを提供します [2]。
 
---------------------------------------------------------------------------------
+| レイヤー | 採用技術 / バージョン | 役割・責務 | 通信・アクセス制御 |
+| :--- | :--- | :--- | :--- |
+| **1. Window Container** | Wails v2 (Go 1.22+) | OSネイティブウィンドウの生成、およびアプリケーション全体のライフサイクル管理（終了時の `taskkill` 強制道連れ） | OSプロセスレベル制御（メモリ内バインド） |
+| **2. Presentation** | Vue 3.5 (SFC) + Vite + TS + Tailwind CSS | Stateless Pure View (Dumb UI / 宣言型UI)、シグナルベース高速描画 [2] | Wails内蔵の **AssetHandler** によるポート非開放リソース通信 |
+| **3. State & Action** | Vue Composition API + Wails Go Bind | UDF Composable（状態・一方向データフローの保持） [2] | Wails Bind によるローカルメモリ内高速RPC |
+| **4. Hybrid Backend** | Go (Wails) + GORM + sqlite3 + Process Controller | **システム全体の頭脳。** Pythonプロセスの起動・監視、生DBデータの RenderTree 変換配信、Stash プロセス制御 [2] | 外部ポート完全廃止、メモリ内ルーティング |
+| **5. Core Media Server** | Stash Server (stash.exe) | メディア重複排除、トランスコーディング、HLSストリーミング [2] | Wails AssetHandler 経由のメモリ内リバースプロキシ（外部ポート非公開） |
+| **6. Salvage Sidecar** | Python 3.10+ (requests, warcio, GraphQL) | オンデマンド実行 of サルベージ・インジェクションパイプライン（非常駐） [2] | Go Backend から直接プロセスキック。Stash GraphQL とローカル通信 |
+| **7. Storage** | SQLite3 (WALモード) | メタデータ高速クエリ、不変リレーション情報の永続化 [2] | **127.0.0.1** ループバック閉塞（外部アクセス遮断） |
 
-## 1.2 システムスタックと技術選定
-マイクロサービス的な疎結合レイヤー分離を行いながら、最終的に単一バイナリにパッキング可能な技術スタックを採用しています [2]。
+---
 
-| レイヤー | 採用技術 / バージョン | 役割・責務 | バインドIP / アクセス制御 |
-| ------ | ------ | ------ | ------ |
-| **1. Presentation** | Vue 3.5.40 (SFC) + Vite 8.2.0 + TS + Tailwind CSS | Stateless Pure View (Dumb UI / 宣言型UI)、シグナルベース高速描画 [2, 31, 32] | **0.0.0.0 (LAN公開可)**<br/>スマートフォン等からアクセス可能 [67] |
-| **2. State & Action** | Vue Composition API (ref, reactive, computed) | UDF Composable（状態・一方向データフローの保持） [2, 33, 99] | **0.0.0.0 (LAN公開可)**<br/>ブラウザローカルで完結 [67] |
-| **3. Middleware** | Go 1.22+ (net/http, RendererPlugin) | **システム全体の頭脳。** Pythonプロセスの直接キック・監視、生DBデータの RenderTree 変換配信 [2, 63] | **0.0.0.0 (LAN公開可)**<br/>他端末への配信を仲介 [67] |
-| **4. Core Backend / Driver** | Go 1.22+ + GORM + go-sqlite3 + ReverseProxy | **ピュア・ストレージドライバ。** SQLite3 メタデータ CRUD、Stash リバースプロキシ [2, 42, 63] | **127.0.0.1 (ローカル閉塞)**<br/>外部からの不正DB操作を100%遮断 [67] |
-| **5. Salvage Sidecar** | Python 3.10+ (requests, warcio, GraphQL) | オンデマンド実行のサルベージ・インジェクションパイプライン（非常駐） [2, 64] | **Loopback (非同期OSプロセス)**<br/>Middleware から直接起動 [63, 69] |
-| **6. Storage / Media** | SQLite3 (WALモード) + Stash Media Server (:9999) | メタデータ高速クエリ & メディア（動画・原画）重複排除・ストリーミング [2, 7] | **127.0.0.1 (ローカル閉塞)**<br/>セキュリティ認証不要化・透過中継 [50, 67] |
+#### 1.3 ポートマップと内部通信フロー
+過去の設計にあった「個別プロキシポート（`:9998` や `:5175`、`:5173` など）」は**すべて廃止**されました [3, 67]。フロント（Vue）とバック（Stash）の通信は、Wails内蔵の **AssetHandler** を用いて、ローカルOSのポートを開放することなく、メモリ内で安全にリバースプロキシします [67]。これにより、ローカルネットワークへの不要なポート露出を防ぎ、ゼロコンフィグと最高水準のセキュリティを両立します [67, 68]。
 
---------------------------------------------------------------------------------
+##### 1. 通信仕様
+*   **Wails AssetHandler** : フロントエンド（Vueアセット）のロードおよび Stash の画像・動画配信（`/scene/...`, `/image/...`）を、ポートを一切開けずにメモリ内部のカスタムハンドラーでインターセプトし、安全にリバースプロキシ中継します [3, 67]。
+*   **Stash 内部ポート** : `stash.exe` が内部的に起動するポート（デフォルト `:9999`）は、Wails側のプロセス管理下で厳重に秘匿され、外部LANや一般ブラウザからの直接アクセスは遮断されます [67]。
 
-## 1.3 ポートマップと内部通信フロー
-システムは、ポータビリティの高い近傍連番ポートを使用しながらも、外部に公開して良い「公開ポート」と、ローカルループバック（`127.0.0.1`）に厳重に閉じ込めるべき「内部閉塞ポート」を厳格に分離することで、マルチデバイス運用の利便性とベストプラクティス水準の安全性を両立します [67]。
-
-### 1. ポート割り当て仕様
-| ポート | サービス名 | アクセス特性 | バインドIP | 役割とプロトコル |
-| ------ | ------ | ------ | ------ | ------ |
-| **:5173** | **Frontend (UI)** | LAN公開可能 | `0.0.0.0` | タイムラインUI、メディア再生オーバーレイ、SPAルーティング [3, 67] |
-| **:5175** | **Middleware Hub** | LAN公開可能 | `0.0.0.0` | `/api/render` による JSON 変換配信、アセット・アバター配信、Pythonプロセス制御 [3, 67, 69] |
-| **:9998** | **Stash Proxy** | **完全ローカル閉塞** | `127.0.0.1` | ローカル Stash (:9999) への CORS 対応リバースプロキシ (/scene/..., /image/...) [41, 50, 67] |
-| **:5176** | **Core Backend API** | **完全ローカル閉塞** | `127.0.0.1` | SQLite3 メタデータ CRUD ゲートウェイ (/api/posts, /api/accounts) [3, 41, 67] |
-| **:9999** | **Stash Server** | **完全ローカル閉塞** | `127.0.0.1` | メディア実ファイル（動画・原画）の保管・重複排除・トランスコード・HLS配信 [3, 7, 67] |
-
-### 2. 内部通信ネットワーク構造マップ (Mermaid Diagram)
-従来のプレーンテキストグラフを、ネットワーク境界（公開/閉塞領域）およびデータの UDF（一方向データフロー）関係がひと目でわかる Mermaid 接続構成図へと大幅にアップデートしました。
+##### 2. 内部通信ネットワーク構造マップ (Mermaid Diagram)
 
 ```mermaid
 flowchart TD
     %% スタイルクラス定義
-    classDef public fill:#e8f5e9,stroke:#4caf50,stroke-width:2px,color:#1b5e20;
+    classDef wails fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px,color:#01579b;
     classDef private fill:#ffebee,stroke:#f44336,stroke-width:2px,color:#b71c1c;
     classDef sidecar fill:#fff3e0,stroke:#ff9800,stroke-width:2px,color:#e65100;
     classDef storage fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,color:#4a148c;
 
-    %% ネットワーク境界サブグラフ
-    subgraph LAN_Public [【公開領域 / Public LAN Zone: 0.0.0.0】]
+    %% 境界サブグラフ
+    subgraph WailsContainer [【Wails(Go) キメラデスクトップアプリケーション / ポート非開放】]
         direction TB
-        Frontend[1. Frontend UI<br/>:5173 / Vue 3]
-        Middleware[2. Middleware Hub<br/>:5175 / Go]
-    end
-    class Frontend,Middleware public;
+        Frontend[1. Frontend UI<br/>Wails Window / Vue 3]
+        
+        subgraph WailsCore [Wails Go Backend (頭脳)]
+            AssetHandler[2. Wails AssetHandler<br/>メモリ内リバースプロキシ]
+            GoBind[3. Wails Go Bind<br/>API / Controller]
+            ProcessManager[4. Process Manager<br/>stash.exe / Python 制御]
+        end
 
-    subgraph Internal_Private [【閉塞領域 / Private Loopback Zone: 127.0.0.1】]
-        direction TB
-        CoreBackend[3. Core Backend API<br/>:5176 / Go]
-        StashProxy[4. Stash Reverse Proxy<br/>:9998 / Go]
-        
-        %% 非常駐プロセス
-        subgraph Sub_Sidecar [5. Python Salvage Sidecar]
-            Sidecar_Main[main.py / Dispatcher]
-            Sidecar_Parser[parsers/ / SNS Parsers]
-            Sidecar_Downloader[downloader.py / Downloader]
-            Sidecar_Main --> Sidecar_Parser
-            Sidecar_Main --> Sidecar_Downloader
+        subgraph PrivateProcess [閉塞・内包プロセス領域]
+            StashServer[(5. Stash Server<br/>stash.exe / C++)]
+            
+            subgraph PythonSidecar [6. Python Salvage Sidecar]
+                Sidecar_Main[main.py / Dispatcher]
+                Sidecar_Parser[parsers/]
+                Sidecar_Downloader[downloader.py]
+                Sidecar_Main --> Sidecar_Parser
+                Sidecar_Main --> Sidecar_Downloader
+            end
         end
-        
-        %% ストレージデバイス
-        subgraph Storage_Device [6. Storage / Device Layer]
-            SQLite3[(archive.db<br/>SQLite3)]
-            StashServer[(Stash Server<br/>:9999 / C++)]
+
+        subgraph StorageLayer [7. Storage Layer]
+            SQLite3[(archive.db<br/>SQLite3 / WAL)]
         end
     end
-    class CoreBackend,StashProxy private;
+
+    class Frontend,WailsCore,AssetHandler,GoBind,ProcessManager wails;
+    class StashServer,PrivateProcess private;
     class Sidecar_Main,Sidecar_Parser,Sidecar_Downloader sidecar;
-    class SQLite3,StashServer storage;
+    class SQLite3,StorageLayer storage;
 
     %% --- データ＆制御フローラインの定義 ---
+    Frontend -->|1. Wails Bind経由の関数呼び出し| GoBind
+    GoBind -->|2. GORM経由クエリ| SQLite3
+    GoBind -->|3. RenderTree変換データ返却| Frontend
 
-    %% ユーザー閲覧UDFフロー
-    Frontend -->|1. UDF: タイムライン取得 /api/render| Middleware
-    Middleware -->|2. クエリ転送 /api/posts| CoreBackend
-    CoreBackend -->|3. GORM / SQL| SQLite3
-    CoreBackend -.->|4. 最新アバター世代キー解決| Middleware
-    Middleware -->|5. RenderTree変換 & Cloaking相対パス| Frontend
+    Frontend -->|4. メディア・リソース要求| AssetHandler
+    AssetHandler -->|5. ポートを開放せずメモリ内転送| StashServer
 
-    %% メディアストリーミング・プロキシフロー
-    Frontend -->|6. 相対パスアクセス /stash-proxy/| StashProxy
-    StashProxy -->|7. CORSヘッダー付与・透過中継| StashServer
+    GoBind -->|6. 非同期OSサブプロセス起動| Sidecar_Main
+    Sidecar_Parser -->|7. 共通中間JSONをGo APIにポスト| GoBind
+    GoBind -->|8. 冪等Upsert| SQLite3
+    Sidecar_Downloader -->|9. GraphQLインジェクション| StashServer
+    Sidecar_Downloader -->|10. 成功Stash ID書き戻し| GoBind
 
-    %% ジョブ管理・サルベージフロー
-    Frontend -->|8. ジョブ実行要求 /api/jobs/| Middleware
-    Middleware -->|9. 非同期OSサブプロセス起動| Sidecar_Main
-    Sidecar_Parser -->|10. 共通中間JSONをPOST /api/posts| CoreBackend
-    CoreBackend -->|11. 冪等Upsert| SQLite3
-    Sidecar_Downloader -->|12. GraphQLインジェクション| StashServer
-    Sidecar_Downloader -->|13. 成功したStash IDの書き戻し POST| CoreBackend
+    ProcessManager -->|11. ライフサイクル監視 / 終了時タスクキル| StashServer
 ```
 
---------------------------------------------------------------------------------
+---
 
-## 1.4 シングルバイナリ＆同階層3点セット（Single Source of Truth）
+#### 1.4 シングルバイナリ＆同階層3点セット（Single Source of Truth）
 システムを起動・運用する際、**「同一ディレクトリに存在する以下の3点セット」**が唯一絶対のマスター（Single Source of Truth: SSOT）となります [4, 16]：
 
-1.  **`dozo_katanuki.exe`** (リリース時にMiddleware・Core API・Frontendアセットを1つに内包した実行バイナリ) [16]
-2.  **`archive.db`** (整合性チェックをクリアした実稼働 SQLite3 データベース) [16, 29]
-3.  **`config.json`** (システムポートおよびバインドIP・ストレージパスを統治する一元設定ファイル) [16, 67]
+1.  **dozou_katanuki.exe** : Wails(Go)がフロントアセット、Stashバイナリ（`stash.exe`）を完全に内包してビルドした、デスクトップアプリケーション本体実行ファイル [16]。
+2.  **archive.db** : 整合性チェックをクリアした実稼働 SQLite3 データベース [16, 29]。
+3.  **config.json** : システム設定、ストレージパス、Pythonサイドカー起動設定等を統治する一元設定ファイル [16, 67]。
 
-### この原則がもたらすメリット：
-*   **開発時と本番時の完全一致** : 開発時もリリース時も全く同じ相対関係で動作し、データベースの散逸やゾンビプロセスによるポート競合、不整合を根本から排除します [4]。
-*   **ゼロコンフィグポータビリティ** : バイナリが存在するルートパスからの動的相対パス解決により、フォルダごとUSBメモリや別のPCに移動させるだけで、一切の設定変更なしにそのまま即座に起動・動態保存タイムラインを閲覧可能です [68]。
-*   **バッチによる一元制御（start.bat）** :
-    起動時は、個別手動での起動を厳禁とします [17]。必ずルート直下の `start.bat` をキックすることで、メモリ上に残存している前回のゾンビプロセスを自動でゾンビキルし、ポート競合のないクリーンな状態で各サービスを一元起動させ、ブラウザを自動起動して安全なデバッグ環境を提供します [17]。
+##### 新アーキテクチャのプロセス道連れ終了（Lifeline sync）
+キメラアーキテクチャの最大の課題は、親プロセス（Wails）が急死した際、裏で蠢く子プロセス（`stash.exe`）がメモリ内にゾンビとして取り残されるポート競合リスクです [4]。  
+本システムは、ユーザーがWailsの画面を「❌」ボタンで閉じたタイミング、または予期せぬ panic 終了を検知した際、バックエンドの `OnShutdown` イベントハンドラにおいてOSレベルの強制終了コマンド（Windows環境：`taskkill /F /T /PID {stash_pid}`）を確実に発行します。これにより、裏の `stash.exe` も一寸の猶予もなく確実に道連れにして即座に完全終了させ、ゾンビプロセスの残存を根絶します [11, 104]。
 
---------------------------------------------------------------------------------
+---
 
-**Navigation** : [← DocWiki ポータル](Home) | [📚 目次 (Home)](Home) | [次の章: 第2章：外部サービスの概要とサルベージ技術 →](02_external_services_and_salvage)
+[[← DocWiki ポータル|Home]] | [[次の章: 第2章：外部サービスの概要とサルベージ技術 →|02_external_services_and_salvage]]

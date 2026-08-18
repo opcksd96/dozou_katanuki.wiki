@@ -1,12 +1,85 @@
-# 6.3 Plugin Orchestrator（統合プラグインによる表示形式の決定）
+# 6.3 Job & Process Orchestrator（管理コンソール向け非同期ジョブ制御）
+**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き")  
+**ドキュメントID** : SPEC-MIDDLEWARE-001-3  
+**バージョン** : 4.0.0  
+**作成日** : 2026-08-18  
+**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・管理コンソール専用・非同期サブプロセス制御純化）  
 
-ミドルウェア層は、各SNSプラットフォーム固有の差異を吸収し、システムを無限に拡張するための **「中核プラグイン（レンダリング・スクレイピング統合プラグイン）」** を統治するインジェクション・コンテナです。
+**Navigation** : [← 前の節: 6.2 Data & Skin Decorator](06_2_data_decorator) | [📚 目次 (Home)](Home) | [次の章: 第7章 ドライバー層（Core Backend & Data Abstraction） →](07_robust_backend_driver_and_api_v4)
 
-## 1. 中核プラグインのインジェクト
-ミドルウェア起動時、`plugins/` ディレクトリ配下に密閉された各プラットフォーム（Twitter等）固有の中核プラグインパッケージが、この層に動的にロード（インジェクト）されます。
-*   旧アーキテクチャで行われていたHTTP経由でのプラグイン配信は廃止され、Wails内部のメモリ空間で直接安全にバインド・インジェクトされる構造に進化しています。
+---
 
-## 2. 最終的な表示形式（UIレイアウト）の決定
-フロントエンドにデータを流す直前、インジェクトされた中核プラグインのロジックが介入します。
-*   対象の投稿（Article）がどのプラットフォームのものであり、どのようなレイアウト（スキン、CSS、DOM構造の構成要素）で描画されるべきかという「最終的な表示形式」は、すべてこのプラグイン層のロジックによって決定されます。
-*   決定された表示形式の指示書は `RenderTree` にマージされ[cite: 3]、フロントエンドはそれに従うだけの「Dumb UI」として美しく描画を実行します[cite: 3]。
+## 1. 概要と管理コンソール（Admin Board）連携
+Job & Process Orchestrator は、管理・設定画面（フロントエンド `/settings`）からの指示を受け、Python非常駐サイドカー（Scraper / Mutator / Downloader）を独立したOSサブプロセスとして安全に起動・監視する**管理専用ジョブエンジン**です[cite: 1, 3, 5]。
+
+純粋なデータアクセスに徹するドライバー層（:5176）を保護し、ミドルウェア層が非同期実行、排他制御、標準出力スキャンを一元統治します[cite: 1, 5]。
+
+```mermaid
+flowchart LR
+    classDef admin fill:#ffebee,stroke:#f44336,stroke-width:2px;
+    classDef mid fill:#fff3e0,stroke:#ff9800,stroke-width:2px;
+    classDef sidecar fill:#e8f5e9,stroke:#4caf50,stroke-width:2px;
+
+    AdminUI["管理コンソール (/settings)<br/>- JobController.vue<br/>- ScraperView.vue (疑似端末)"]:::admin
+
+    subgraph JobOrchestrator ["6.3 Job & Process Orchestrator (Middleware)"]
+        direction TB
+        JobPool["Job Pool (最大並行数 1 排他キュー)"]
+        SubprocessExec["exec.Command (ノンブロッキング起動)"]
+        StdoutPipe["PROGRESS: 進捗インターセプトスキャナー"]
+        
+        JobPool --> SubprocessExec
+        SubprocessExec --> StdoutPipe
+    end
+
+    PythonSidecar["Python サイドカープロセス<br/>plugins/{platform}/scraper/main.py"]:::sidecar
+
+    AdminUI -->|"POST /api/jobs/salvage"| JobPool
+    SubprocessExec -->|"OS Process Fork"| PythonSidecar
+    PythonSidecar -->|"stdout: PROGRESS: {cur}/{total}"| StdoutPipe
+    StdoutPipe -->|"GET /api/jobs/status (オンメモリ即答)"| AdminUI
+```
+
+---
+
+## 2. 非同期サブプロセス起動と排他制御仕様
+多重実行によるCPU負荷バーストやネットワーク帯域のパンクを100%遮断するため、以下の制御規約を適用します[cite: 1, 5]。
+
+*   **最大並行数 `1` の厳格なキュー管理**: 同時に起動できるPythonプロセスは常に1つに制限され、実行中の多重リクエストは拒絶またはキューイングされます[cite: 1, 5]。
+*   **ノンブロッキング実行**:
+    ```go
+    // 独立したサブプロセスとしてノンブロッキング起動
+    cmdPath := fmt.Sprintf("plugins/%s/scraper/main.py", platform)
+    cmd := exec.CommandContext(ctx, "python", append([]string{cmdPath}, args...)...)
+
+    stdoutPipe, err := cmd.StdoutPipe()
+    if err != nil {
+        return nil, err
+    }
+    if err := cmd.Start(); err != nil {
+        return nil, err
+    }
+    go j.scanStdoutProgress(jobID, stdoutPipe, cmd)
+    ```
+  [cite: 1, 5]
+
+---
+
+## 3. stdout インターセプトスキャンと疑似ターミナル連携
+Pythonプロセスが標準出力に出力する構造化文字列をインターセプトし、オンメモリで追跡します[cite: 1, 5]。
+
+$$\text{PROGRESS: } \{\text{current\_index}\}/\{\text{total\_count}\} \mid \{\text{message}\}$$
+*(例: `PROGRESS: 23/50 | Media ID eb7ymRi... Injected to Stash`)*[cite: 5]
+
+*   **オンメモリ追跡**: `bufio.Scanner` でリアルタイムに進捗率（%）と最新メッセージをオンメモリに保持[cite: 1, 5]。
+*   **管理コンソール（`ScraperView.vue`）即時応答**: フロントエンドのポーリング要求に対し、DBを介さずミリ秒で進捗ステータスを返却[cite: 1, 3, 5]。
+
+---
+
+## 4. 管理コンソール専用 API エンドポイント
+*   **`POST /api/jobs/salvage`**: 自動サルベージジョブの非同期キック（入力: `platform`, `account`, `limit`）[cite: 5]。
+*   **`POST /api/jobs/import-manual`**: 手動WARCインポートジョブの非同期キック（入力: `warc_path`, `offline`）[cite: 5]。
+*   **`GET /api/jobs/status?id={job_id}`**: 進行中ジョブのリアルタイム進捗率・ステータス取得[cite: 5]。
+
+---
+**Navigation** : [← 前の節: 6.2 Data & Skin Decorator](06_2_data_decorator) | [📚 目次 (Home)](Home) | [次の章: 第7章 ドライバー層（Core Backend & Data Abstraction） →](07_robust_backend_driver_and_api_v4)

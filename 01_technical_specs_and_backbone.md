@@ -49,30 +49,30 @@ flowchart TD
     classDef storage fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,color:#4a148c;
 
     %% 境界サブグラフ
-    subgraph WailsContainer [【Wails(Go) キメラデスクトップアプリケーション / ポート非開放】]
+    subgraph WailsContainer ["【Wails(Go) キメラデスクトップアプリケーション / ポート非開放】"]
         direction TB
-        Frontend[1. Frontend UI<br/>Wails Window / Vue 3]
+        Frontend["1. Frontend UI<br/>Wails Window / Vue 3"]
         
-        subgraph WailsCore [Wails Go Backend (頭脳)]
-            AssetHandler[2. Wails AssetHandler<br/>メモリ内リバースプロキシ]
-            GoBind[3. Wails Go Bind<br/>API / Controller]
-            ProcessManager[4. Process Manager<br/>stash.exe / Python 制御]
+        subgraph WailsCore ["Wails Go Backend (頭脳)"]
+            AssetHandler["2. Wails AssetHandler<br/>メモリ内リバースプロキシ"]
+            GoBind["3. Wails Go Bind<br/>API / Controller"]
+            ProcessManager["4. Process Manager<br/>stash.exe / Python 制御"]
         end
 
-        subgraph PrivateProcess [閉塞・内包プロセス領域]
-            StashServer[(5. Stash Server<br/>stash.exe / C++)]
+        subgraph PrivateProcess ["閉塞・内包プロセス領域"]
+            StashServer[("(5. Stash Server<br/>stash.exe / C++)")]
             
-            subgraph PythonSidecar [6. Python Salvage Sidecar]
-                Sidecar_Main[main.py / Dispatcher]
-                Sidecar_Parser[parsers/]
-                Sidecar_Downloader[downloader.py]
+            subgraph PythonSidecar ["6. Python Salvage Sidecar"]
+                Sidecar_Main["main.py / Dispatcher"]
+                Sidecar_Parser["parsers/"]
+                Sidecar_Downloader["downloader.py"]
                 Sidecar_Main --> Sidecar_Parser
                 Sidecar_Main --> Sidecar_Downloader
             end
         end
 
-        subgraph StorageLayer [7. Storage Layer]
-            SQLite3[(archive.db<br/>SQLite3 / WAL)]
+        subgraph StorageLayer ["7. Storage Layer"]
+            SQLite3[("(archive.db<br/>SQLite3 / WAL)")]
         end
     end
 

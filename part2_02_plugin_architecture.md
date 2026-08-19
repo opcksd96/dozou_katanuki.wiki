@@ -1,13 +1,14 @@
+[[← 前の章: 第2編第1章：管理・設定・ディザスタリカバリ運用|part2_01_administration_and_recovery]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第1章：データベース設計と仮想ストレージプール →|part3_01_database_design]]
+
 # 第2編 第2章：プラグインアーキテクチャとサイドカー (Plugin Architecture & Sidecar)
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)
-**ドキュメントID** : SPEC-PLUGIN-001
-**バージョン** : 3.3.0
-**作成日** : 2026-08-17
-**ステータス** : 正式仕様（統合プラグイン `plugins/` 規格・Go製レンダラー・Python 3Arrows・3段階メディア確保ライフサイクル・ミドルウェア非同期制御・ポート9998同期）
 
-**Navigation** : [← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー](part1_03_storage_persistence) | [📚 目次 (Home)](Home) | [次の章: 第2編第1章：Admin & Governance（システム管理・設定・保守層） →](part2_01_administration_and_recovery)
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
+**ドキュメントID** : SPEC-PLUGIN-001  
+**バージョン** : 4.0.0 (Wailsキメラデスクトップ統合仕様)  
+**作成日** : 2026-08-18  
+**ステータス** : 正式仕様（統合プラグイン plugins/ 規格・Go製レンダラー・Python 3Arrows・3段階メディア確保ライフサイクル・ミドルウェア非同期制御・ポート9998同期）
 
---------------------------------------------------------------------------------
+---
 
 ## 2.1 全体設計思想と責務の境界線
 本システムにおけるプラグインアーキテクチャは、各SNSプラットフォーム（Twitter/X, Instagram, TikTok等）の追加・改修・パージをフォルダ1つの出し入れだけで完結させるため、**「統合プラグイン（Unified Plugin Package）」**規格を導入し、それを**「ファームウェアである第2層：Go Middleware (:5175)」**が一元管理・統治する設計を採用しています [6.1]。
@@ -325,6 +326,6 @@ Python非常駐サイドカー（Mutator）がSQLite3にデータを書き込む
 }
 ```
 
---------------------------------------------------------------------------------
+---
 
 [[← 前の章: 第2編第1章：管理・設定・ディザスタリカバリ運用|part2_01_administration_and_recovery]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第1章：データベース設計と仮想ストレージプール →|part3_01_database_design]]

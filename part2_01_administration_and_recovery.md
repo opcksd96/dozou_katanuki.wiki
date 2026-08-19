@@ -1,11 +1,12 @@
-# 第2編 第1章：管理・設定・ディザスタリカバリ運用 (Administration & Governance)
-**プロジェクト名** : dozou_katanuki (SNS Timeline, Pluggable UI & Multi-Format Archival System)  
-**ドキュメントID** : SPEC-ADMIN-001  
-**バージョン** : 3.7.0  
-**作成日** : 2026-08-17  
-**ステータス** : 正式仕様（テキストグラフ全パージ・Mermaid完全移行・一元設定・7大管理ビュー・Scraper View・二重化バックアップ）
+[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
 
-**Navigation** : [← 前の章: 第2編第2章：プラグインアーキテクチャとサイドカー](part2_02_plugin_architecture) | [📚 目次 (Home)](Home) | [次の章: 第11章：参考資料・技術文献・型定義カタログ →](part4_01_references_and_literature)
+# 第2編 第1章：管理・設定・ディザスタリカバリ運用 (Administration & Governance)
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
+**ドキュメントID** : SPEC-ADMIN-001  
+**バージョン** : 4.0.0 (Wailsキメラデスクトップ統合仕様)  
+**作成日** : 2026-08-18  
+**ステータス** : 正式仕様（テキストグラフ全パージ・Mermaid完全移行・一元設定・7大管理ビュー・Scraper View・二重化バックアップ）
 
 ---
 

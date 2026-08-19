@@ -1,4 +1,4 @@
-[[← 前の章: 第2編第1章：管理・設定・ディザスタリカバリ運用|part2_01_administration_and_recovery]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第1章：データベース設計と仮想ストレージプール →|part3_01_database_design]]
+[← 前の章: 第2編第1章：管理・設定・ディザスタリカバリ運用](part2_01_00_index) | [📚 目次 (Home)](Home) | [次の章: 第3編第1章：データベース設計と仮想ストレージプール →](part3_01_database_design)
 
 # 第2編 第2章：プラグインアーキテクチャとサイドカー (Plugin Architecture & Sidecar)
 
@@ -328,4 +328,4 @@ Python非常駐サイドカー（Mutator）がSQLite3にデータを書き込む
 
 ---
 
-[[← 前の章: 第2編第1章：管理・設定・ディザスタリカバリ運用|part2_01_administration_and_recovery]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第1章：データベース設計と仮想ストレージプール →|part3_01_database_design]]
+[← 前の章: 第2編第1章：管理・設定・ディザスタリカバリ運用](part2_01_00_index) | [📚 目次 (Home)](Home) | [次の章: 第3編第1章：データベース設計と仮想ストレージプール →](part3_01_database_design)

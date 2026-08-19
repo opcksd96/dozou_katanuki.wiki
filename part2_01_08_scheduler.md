@@ -1,4 +1,4 @@
-[[← 07 DB健全性監査|part2_01_07_audit]] | [[📚 目次 (Home)|Home]] | [[第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[← 07 DB健全性監査](part2_01_07_audit) | [📚 目次 (Home)](Home.md) | [第2編第2章：プラグインアーキテクチャとサイドカー →](part2_02_plugin_architecture)
 
 # SPEC-SCHEDULER-001: 常駐スケジューラー＆キャスト配信仕様
 
@@ -13,4 +13,4 @@ Wails起動時にGo常駐Goroutineとして立ち上がる軽量スケジュー�
 
 ---
 
-[[← 07 DB健全性監査|part2_01_07_audit]] | [[📚 目次 (Home)|Home]] | [[第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[← 07 DB健全性監査](part2_01_07_audit) | [📚 目次 (Home)](Home) | [第2編第2章：プラグインアーキテクチャとサイドカー →](part2_02_plugin_architecture)

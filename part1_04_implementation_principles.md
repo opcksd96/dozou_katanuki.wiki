@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー|part1_03_storage_persistence]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第1章：管理・設定・ディザスタリカバリ運用 →|part2_01_administration_and_recovery]]
+[← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー](part1_03_storage_persistence) | [📚 目次 (Home)](Home) | [次の章: 第2編第1章：管理・設定・ディザスタリカバリ運用 →](part2_01_00_index)
 
 # 第1編 第4章：実装規約・制約原則 (Implementation Principles & Constraints)
 
@@ -104,4 +104,4 @@ DBパスを散逸させることを厳密に禁止します。常に同じ相対
 
 ---
 
-[[← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー|part1_03_storage_persistence]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第1章：管理・設定・ディザスタリカバリ運用 →|part2_01_administration_and_recovery]]
+[← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー](part1_03_storage_persistence) | [📚 目次 (Home)](Home) | [次の章: 第2編第1章：管理・設定・ディザスタリカバリ運用 →](part2_01_00_index)

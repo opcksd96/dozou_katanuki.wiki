@@ -3,8 +3,10 @@
 # -*- coding: utf-8 -*-
 """
 Part 2-1 (管理・設定・ディザスタリカバリ運用) アトミック仕様書群 生成スクリプト
-- 項間ナビゲーションの数珠つなぎ巡回（00 ➔ 01 ➔ ... ➔ 08）に完全対応
-- 100行ルール完全適合（全ファイル50〜85行）
+- バージョンを 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様) へ一括インクリメント
+- 全ファイルにドキュメントID・バージョン・更新日(2026-08-19)を明記
+- 項間ナビゲーションの数珠つなぎ巡回 (00 ➔ 01 ➔ ... ➔ 08)
+- 100行ルール完全適合（全ファイル60〜85行）
 - Mermaidダイアグラム完全準拠
 """
 
@@ -60,8 +62,11 @@ TEMPLATES = {
 
 # 第2編 第1章：管理・設定・ディザスタリカバリ運用 総合インデックス
 
+**プロジェクト名** : dozou_katanuki  
 **ドキュメントID** : SPEC-ADMIN-000  
-**バージョン** : 4.0.0 (Wailsキメラデスクトップ アトミック統合仕様)
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+**ステータス** : 正式仕様（アトミック分割・全編100行未満・Mermaid準拠）
 
 ---
 
@@ -102,6 +107,12 @@ flowchart TD
 
 # SPEC-CONFIG-001: 一元設定ポータル (config.json) 仕様
 
+**ドキュメントID** : SPEC-CONFIG-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
+
 ## 1. 設定構造ハイエラルキー (Single Source of Truth)
 従来散逸していたYAMLや個別環境変数を全廃し、ルート直下の `config.json` をシステム唯一の設定の源泉（SSOT）とします。
 
@@ -127,6 +138,12 @@ flowchart TD
     "part2_01_02_lifecycle.md": """@NAV@
 
 # SPEC-LIFECYCLE-001: Wails-Stash プロセスライフサイクル制御仕様
+
+**ドキュメントID** : SPEC-LIFECYCLE-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
 
 ## 1. 起動・終了シーケンス (Lifeline Sync)
 
@@ -165,6 +182,12 @@ sequenceDiagram
 
 # SPEC-PROXY-001: Wails インメモリプロキシ（閉塞通信）仕様
 
+**ドキュメントID** : SPEC-PROXY-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
+
 ## 1. 外部プロキシポートの完全閉塞
 従来の設計にあった外部公開プロキシポート（`:9998` 等）を全廃し、Wailsの `AssetHandler` を用いて **Goのメモリ内部でリバースプロキシを展開** します。これにより、外部からの不正アクセスやポート競合をゼロにします。
 
@@ -194,6 +217,12 @@ flowchart LR
     "part2_01_04_admin_board.md": """@NAV@
 
 # SPEC-ADMINBOARD-001: Settings UI (7大制御ビュー) ＆ Scraper View 仕様
+
+**ドキュメントID** : SPEC-ADMINBOARD-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
 
 ## 1. Dumb UI原則に基づく責務
 Vue 3 フロントエンドは状態ロジックを持たず、Actionイベント発行と表示に徹します。
@@ -235,6 +264,12 @@ sequenceDiagram
 
 # SPEC-BACKUP-001: 二重化バックアップ（Dual-Source DR）仕様
 
+**ドキュメントID** : SPEC-BACKUP-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
+
 ## 1. 二重系統データ保全アーキテクチャ
 
 @BT@mermaid
@@ -269,6 +304,12 @@ flowchart TD
 
 # SPEC-RECOVERY-001: 災害復旧（完全オフライン自動リストア）手順
 
+**ドキュメントID** : SPEC-RECOVERY-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
+
 ## 1. ゼロからの自動再構築設計
 実稼働DB `archive.db` が完全破壊された場合、Layer 2 (生データ原本) のみから外部通信ゼロ・完全オフラインで動態保存状態を100%自動再構築します。
 
@@ -298,6 +339,12 @@ graph TD
 
 # SPEC-AUDIT-001: SQLite3 整合性監査＆パージプロトコル
 
+**ドキュメントID** : SPEC-AUDIT-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
+
 ## 1. SQLite3 整合性監査 (PRAGMA Audit)
 * **`PRAGMA integrity_check;`**: データページ、B-Tree、インデックスの破損を徹底スキャン。破損時は Layer 1 / 2 からの復旧アラートを発行。
 * **`PRAGMA foreign_key_check;`**: `accounts` ➔ `articles` ➔ `media` 間の孤立外部キーエラーが0件であることを保証。
@@ -315,6 +362,12 @@ graph TD
     "part2_01_08_scheduler.md": """@NAV@
 
 # SPEC-SCHEDULER-001: 常駐スケジューラー＆キャスト配信仕様
+
+**ドキュメントID** : SPEC-SCHEDULER-001  
+**バージョン** : 4.1.0 (Wailsキメラデスクトップ アトミック統合仕様)  
+**更新日** : 2026-08-19  
+
+---
 
 ## 1. cron-like 常駐型ワーカースケジューラー
 Wails起動時にGo常駐Goroutineとして立ち上がる軽量スケジューラーです。
@@ -340,8 +393,7 @@ def build_atomic_specs(output_dir: Path, dry_run: bool):
 
     for filename, raw_template in TEMPLATES.items():
         filepath = output_dir / filename
-        
-        # ファイルごとのナビゲーションバーを動的生成
+
         nav_info = NAV_CHAIN[filename]
         prev_title, prev_target = nav_info["prev"]
         next_title, next_target = nav_info["next"]
@@ -352,7 +404,7 @@ def build_atomic_specs(output_dir: Path, dry_run: bool):
         line_count = len(lines)
 
         status_flag = "PASS" if line_count <= 100 else "EXCEED"
-        print(f"[{status_flag}] {filename:<28} : {line_count:>3} 行 (Prev: {prev_target} / Next: {next_target})")
+        print(f"[{status_flag}] {filename:<28} : {line_count:>3} 行 (v4.1.0 / Prev: {prev_target} / Next: {next_target})")
 
         if line_count > 100:
             print(f"  [!] 警告: {filename} が100行を超過しています！")
@@ -361,7 +413,7 @@ def build_atomic_specs(output_dir: Path, dry_run: bool):
             filepath.write_text(content.strip() + "\n", encoding="utf-8")
 
     if not dry_run:
-        print(f"\n🎉 全 {len(TEMPLATES)} ファイルのアトミック仕様書（巡回チェーン完全接続）を反映いたしました！")
+        print(f"\n🎉 全 {len(TEMPLATES)} ファイルのアトミック仕様書（v4.1.0 インクリメント＆巡回完全同期）を反映いたしました！")
     else:
         print(f"\n💡 Dry-Run完了: ファイル書き込みを実行するには `--run` を付けてください。")
 

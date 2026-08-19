@@ -1,6 +1,6 @@
 [[← 前の章: 第1編第1章：技術仕様とバックボーン|part1_01_technical_specs]] | [[📚 目次 (Home)|Home]] | [[次の章: 第1編第3章：ローカルストレージ保全とメディアポリシー →|part1_03_storage_persistence]]
 
-### 第1編 第2章：外部サービスの概要とサルベージ技術 (External Services & Salvage Technologies)
+# 第1編 第2章：外部サービスの概要とサルベージ技術 (External Services & Salvage Technologies)
 
 **プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-EXTERNAL-001  
@@ -10,7 +10,7 @@
 
 ---
 
-#### 2.1 SNSプラットフォームとデジタル消滅の危機
+## 2.1 SNSプラットフォームとデジタル消滅の危機
 本システムがサルベージ対象とする主要プラットフォーム（Twitter/X, Instagram, TikTok等）は、中央集権的なWebサービスであるがゆえに、常にデータの恒久的喪失リスク（デジタル消滅）を孕んでいます [1, 6]。
 
 ##### 1. プラットフォーム固有の構造的破壊リスク
@@ -25,7 +25,7 @@
 
 ---
 
-#### 2.2 Wayback Machine (Internet Archive) と原本パケット保全技術
+## 2.2 Wayback Machine (Internet Archive) と原本パケット保全技術
 Wayback Machineにキャッシュされている特定のURL、あるいはアカウント配下のスナップショット履歴を、高速かつ軽量にスキャンするための CDX Server API を活用します [2, 7, 78]。
 
 ##### 1. CDX API & Mementoプロトコル (RFC 7089)
@@ -51,7 +51,7 @@ with capture_http('backups/dumps/twitter/msluo14/snapshot.warc.gz'):
 
 ---
 
-#### 2.3 Aria2 ＆ Motrix による適応型メディアダウンロード技術
+## 2.3 Aria2 ＆ Motrix による適応型メディアダウンロード技術
 サルベージプロセスにおいて、投稿に添付された動画や高解像度静止画の実ファイルをローカルストレージ（Stash監視領域）に書き出す処理は、ネットワーク負荷とエラー耐性を最も要求されるレイヤーです [8, 55]。
 
 ##### 1. Motrix JSON-RPC 連携
@@ -68,7 +68,7 @@ with capture_http('backups/dumps/twitter/msluo14/snapshot.warc.gz'):
 
 ---
 
-#### 2.4 Stash による作品ストリーミング ＆ ヘッドレスタスク統治
+## 2.4 Stash による作品ストリーミング ＆ ヘッドレスタスク統治
 Wailsキメラアプリ化に伴い、Stashは「プラグイン」ではなく、Wails(Go)がStashを内包・プロセス管理するヘッドレスな高速メディアデコーダ ＆ HLSストリーミングインジェクターとして完全に統治されます [64]。
 
 ##### 1. Wails AssetHandler によるポート非公開・インメモリリバースプロキシ
@@ -85,7 +85,7 @@ Pythonサイドカーは、ハッシュ検証をクリアしたメディアフ�
 
 ---
 
-#### 2.5 SQLite3 WALモード ＆ GORM メタデータデータ abstraction
+## 2.5 SQLite3 WALモード ＆ GORM メタデータデータ abstraction
 メタデータ（投稿、アカウント、お気に入り、リレーション）の安全な不変保存と、ローカルミリ秒応答クエリを両立させるため、中核データベースに **SQLite3** （WALモード）および **GORM** オブジェクトリレーショナルマッピングを採用します [2, 9, 15]。
 
 ##### 1. SQLite3 WAL (Write-Ahead Logging) モード

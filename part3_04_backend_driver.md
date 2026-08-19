@@ -1,4 +1,4 @@
-# 第3編 第4章：ドライバー層（Core Backend & Data Abstraction）
+# 第3編 第4章：ドライバー層（Core Backend Driver & Data Abstraction）
 **プロジェクト名** : dozou_katanuki (SNS Timeline, Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-DRIVER-001  
 **バージョン** : 3.5.0  
@@ -9,7 +9,7 @@
 
 ---
 
-## 7.1 ドライバー層の構造と役割・責務
+## 4.1 ドライバー層の構造と役割・責務
 
 ドライバー層（Core Backend Layer）は、ポート **:5176** (Core Backend API) で常時稼働する、Go製システムの中核データベースおよび物理メディアハンドラカプセル化レイヤーです [2, 3]。
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 7.2 データベース書き込み(POST)トランザクション ＆ リレーション解決シーケンス
+## 4.2 データベース書き込み(POST)トランザクション ＆ リレーション解決シーケンス
 
 Python非常駐サイドカーの Mutator が、解析および多言語事前翻訳に成功した共通中間JSONを `POST /api/articles` に送信した際の、Core Backend (:5176) 内部のトランザクションシーケンスを以下に示します [63, 66]。
 
@@ -78,7 +78,7 @@ sequenceDiagram
 
 ---
 
-## 7.3 GORM モデル定義 (GORM Models Schema & Structs)
+## 4.3 GORM モデル定義 (GORM Models Schema & Structs)
 
 データベース `archive.db` と完全マッピングされ、GORMによる自動マイグレーションに対応した、型安全なGo構造体定義です [2, 14, 105]。
 
@@ -169,7 +169,7 @@ type Whitelist struct {
 
 ---
 
-## 7.4 アバター保全 ＆ 3桁ナンバリング世代管理ロジック
+## 4.4 アバター保全 ＆ 3桁ナンバリング世代管理ロジック
 
 本システムでは、外部SNSサーバーの凍結や削除、ネットワーク非接続状態（オフライン）でもアバター画像が「破れたイメージ」として非表示になるのを防ぐため、**「アバター保全・3桁ナンバリング世代管理（Avatar Gen Resolution）」**をバックエンドGORMモデル層において監査・解決します [46, 86]。
 
@@ -211,7 +211,7 @@ type Whitelist struct {
 
 ---
 
-## 7.5 API エンドポイント詳細仕様
+## 4.5 API エンドポイント詳細仕様
 
 ### 1. POST /api/articles (共通中間JSONの書き込み・Upsert)
 Python非常駐サイドカー（Mutator）または手動WARCインポートバッチが、共通中間JSONをデータベースに冪等にUpsert登録するための書き込み専用エンドポイントです [66]。
@@ -326,4 +326,4 @@ Python非常駐サイドカー（Mutator）または手動WARCインポートバ
 
 ---
 
-**Navigation** : [← 前の章: 第3編第3章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](part3_03_0_middleware_index) | [📚 目次 (Home)](Home) | [次の章: 第1編第3章：ローカルストレージ保全とメディアポリシー →](part1_03_storage_persistence)
+[[← 前の章: 第3編第3章：ミドルウェア層インデックス|part3_03_0_middleware_index]] | [[📚 目次 (Home)|Home]] | [[次の章: 第4編第1章：参考資料・技術文献・型定義カタログ・公式リンク集 →|part4_01_references_and_literature]]

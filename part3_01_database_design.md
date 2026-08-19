@@ -1,6 +1,6 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第2章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →|part3_02_pure_dumb_frontend]]
+[[← 前の章: 第2編第2章：プラグインアーキテクチャとサイドカー|part2_02_plugin_architecture]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第2章：フロントエンド層概論 →|part3_02_pure_dumb_frontend]]
 
-### 第3編 第1章：データベース設計と仮想ストレージプール (Database Design & Virtual Storage Pool)
+# 第3編 第1章：データベース設計と仮想ストレージプール (Database Design & Virtual Storage Pool)
 
 **プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-DATABASE-001  
@@ -10,14 +10,14 @@
 
 ---
 
-#### 4.1 概要とデータ構造の整合性
+## 1.1 概要とデータ構造の整合性
 本システムの中核永続化層は、極めて軽量かつ自己完結型なリレーショナルデータベースである **SQLite3** と、大容量バイナリの重複排除・トランスコード・HLS配信を担当し、Wails(Go)に内包・プロセス管理される **Stash Server** の2つの独立した仮想ストレージプールで構成されています [2, 14]。
 
 この2つを繋ぐ唯一の架け橋（バインド関係）は、SQLite3 の `media` テーブルに保存される Stash 側の UUID（ `stash_scene_id` , `stash_image_id` ）のみです [15, 52]。これにより、データベース全損などの致命的障害時でも、100%ローカルにダンプされた二重化ソース（原本WARCおよびメタデータJSON）から、完全自動かつ非破壊的にリレーションを対称復元（ゼロリストア）できる「データの対称性（Symmetry）」を物理的に担保します [10.5]。
 
 ---
 
-#### 4.2 実稼働 SQLite3 スキーマ定義 (DDL)
+## 1.2 実稼働 SQLite3 スキーマ定義 (DDL)
 実稼働マスターデータベース（ `archive.db` ）をクリーンビルド・再構築する際の、ANSI規格およびSQLite3方言に準拠した厳格な物理DDL（データ定義言語）仕様です [4, 15]。  
 GORMによる `AutoMigrate` [17] の実行時、このスキーマおよび各種制約（外部キー、NULL許容、ユニークインデックス）が完全自動で整合展開されます。
 
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS whitelist (
 
 ---
 
-#### 4.3 高速化インデックス定義 (10 Optimizations)
+## 1.3 高速化インデックス定義 (10 Optimizations)
 ローカルでの無限スクロール描画、会話スレッドの逆引き走査、およびStashappのUUIDとのバインド突合処理において、 **ミリ秒単位のゼロレイテンシレスポンス** を100%保証するため、以下の10大インデックスを厳格に適用します [16, 58]。
 
 ```sql
@@ -137,7 +137,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_media_stash_image ON media(stash_image_id)
 
 ---
 
-#### 4.4 WAL (Write-Ahead Logging) モードと同時実行制御仕様
+## 1.4 WAL (Write-Ahead Logging) モードと同時実行制御仕様
 本システムは、データベース接続の開始時に必ず **WAL（Write-Ahead Logging）モード** を有効化します [16]。これは、ローカルのマルチプロセス・マルチスレッド環境における「非ブロッキングUDFデータフロー」を成立させる上での絶対的な要件です [16, 43]。
 
 ##### 1. なぜ WAL モードなのか？（非ブロッキング読み込み）
@@ -192,7 +192,7 @@ func InitDatabase(dbPath string) *gorm.DB {
 
 ---
 
-#### 4.5 仮想アバター ＆ Stash メディアプール物理分離規約のDB的意義
+## 1.5 仮想アバター ＆ Stash メディアプール物理分離規約のDB的意義
 本システムにおける「仮想アバターリゾルバ」および「Stashとアバターの完全物理分離（Avatar Isolation Policy）」は、データベース構造的にも極めてクリーンな状態を保つために設計されました [15, 69]。
 
 1.  **アバター情報の「オリジナル原本」と「表示用仮想キー」の同居** [15, 67]：
@@ -204,4 +204,4 @@ func InitDatabase(dbPath string) *gorm.DB {
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第2章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →|part3_02_pure_dumb_frontend]]
+[[← 前の章: 第2編第2章：プラグインアーキテクチャとサイドカー|part2_02_plugin_architecture]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第2章：フロントエンド層概論 →|part3_02_pure_dumb_frontend]]

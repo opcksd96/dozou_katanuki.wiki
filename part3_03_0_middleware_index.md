@@ -1,4 +1,4 @@
-# 第3編 第3章：ミドルウェア層インデックス
+# 第3編 第3章：ミドルウェア層インデックス (Intelligent Hub Architecture)
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き")  
 **ドキュメントID** : SPEC-MIDDLEWARE-000  
 **バージョン** : 4.0.0  
@@ -26,4 +26,4 @@ v4.0.0のアーキテクチャ大改修により、ミドルウェア層は劇�
 レンダリングとスクレイピングを統合した「中核プラグイン」がインジェクトされ、最終的な表示形式（レイアウト・デザイン）が決定される拡張領域です。
 
 ---
-**Navigation** : [← 前の章: 第3編第2章：フロントエンド層](part3_02_pure_dumb_frontend) | [📚 目次 (Home)](Home) | [次の章: 第3編第4章：バックエンド層 →](part3_04_backend_driver)
+[[← 前の章: 第3編第2章：フロントエンド層概論|part3_02_pure_dumb_frontend]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第4章：ドライバー層 →|part3_04_backend_driver]]

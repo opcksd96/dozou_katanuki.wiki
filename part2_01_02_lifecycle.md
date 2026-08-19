@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 01 一元設定仕様|part2_01_01_config]] | [[📚 目次 (Home)|Home]] | [[03 インメモリプロキシ仕様 →|part2_01_03_proxy]]
 
 # SPEC-LIFECYCLE-001: Wails-Stash プロセスライフサイクル制御仕様
 
@@ -31,4 +31,4 @@ sequenceDiagram
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 01 一元設定仕様|part2_01_01_config]] | [[📚 目次 (Home)|Home]] | [[03 インメモリプロキシ仕様 →|part2_01_03_proxy]]

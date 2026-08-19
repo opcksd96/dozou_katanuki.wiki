@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 00 総合インデックス|part2_01_00_index]] | [[📚 目次 (Home)|Home]] | [[02 プロセス制御仕様 →|part2_01_02_lifecycle]]
 
 # SPEC-CONFIG-001: 一元設定ポータル (config.json) 仕様
 
@@ -20,4 +20,4 @@
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 00 総合インデックス|part2_01_00_index]] | [[📚 目次 (Home)|Home]] | [[02 プロセス制御仕様 →|part2_01_02_lifecycle]]

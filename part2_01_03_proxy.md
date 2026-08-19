@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 02 プロセス制御仕様|part2_01_02_lifecycle]] | [[📚 目次 (Home)|Home]] | [[04 Admin Board仕様 →|part2_01_04_admin_board]]
 
 # SPEC-PROXY-001: Wails インメモリプロキシ（閉塞通信）仕様
 
@@ -24,4 +24,4 @@ flowchart LR
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 02 プロセス制御仕様|part2_01_02_lifecycle]] | [[📚 目次 (Home)|Home]] | [[04 Admin Board仕様 →|part2_01_04_admin_board]]

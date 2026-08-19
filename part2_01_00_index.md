@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[01 一元設定仕様 →|part2_01_01_config]]
 
 # 第2編 第1章：管理・設定・ディザスタリカバリ運用 総合インデックス
 
@@ -36,4 +36,4 @@ flowchart TD
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[01 一元設定仕様 →|part2_01_01_config]]

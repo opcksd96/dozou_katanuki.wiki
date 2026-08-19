@@ -3,9 +3,9 @@
 # -*- coding: utf-8 -*-
 """
 Part 2-1 (管理・設定・ディザスタリカバリ運用) アトミック仕様書群 生成スクリプト
+- 項間ナビゲーションの数珠つなぎ巡回（00 ➔ 01 ➔ ... ➔ 08）に完全対応
 - 100行ルール完全適合（全ファイル50〜85行）
 - Mermaidダイアグラム完全準拠
-- 波括弧エスケープ問題を解消（置換方式による安全展開）
 """
 
 import os
@@ -14,10 +14,46 @@ from pathlib import Path
 
 BT = chr(96) * 3
 
-HEADER_NAV = "[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]"
-FOOTER_NAV = HEADER_NAV
+# アトミック仕様書の巡回チェーン定義
+NAV_CHAIN = {
+    "part2_01_00_index.md": {
+        "prev": ("第1編第4章：実装規約・制約原則", "part1_04_implementation_principles"),
+        "next": ("01 一元設定仕様", "part2_01_01_config"),
+    },
+    "part2_01_01_config.md": {
+        "prev": ("00 総合インデックス", "part2_01_00_index"),
+        "next": ("02 プロセス制御仕様", "part2_01_02_lifecycle"),
+    },
+    "part2_01_02_lifecycle.md": {
+        "prev": ("01 一元設定仕様", "part2_01_01_config"),
+        "next": ("03 インメモリプロキシ仕様", "part2_01_03_proxy"),
+    },
+    "part2_01_03_proxy.md": {
+        "prev": ("02 プロセス制御仕様", "part2_01_02_lifecycle"),
+        "next": ("04 Admin Board仕様", "part2_01_04_admin_board"),
+    },
+    "part2_01_04_admin_board.md": {
+        "prev": ("03 インメモリプロキシ仕様", "part2_01_03_proxy"),
+        "next": ("05 二重化バックアップ仕様", "part2_01_05_backup"),
+    },
+    "part2_01_05_backup.md": {
+        "prev": ("04 Admin Board仕様", "part2_01_04_admin_board"),
+        "next": ("06 災害復旧手順", "part2_01_06_recovery"),
+    },
+    "part2_01_06_recovery.md": {
+        "prev": ("05 二重化バックアップ仕様", "part2_01_05_backup"),
+        "next": ("07 DB健全性監査", "part2_01_07_audit"),
+    },
+    "part2_01_07_audit.md": {
+        "prev": ("06 災害復旧手順", "part2_01_06_recovery"),
+        "next": ("08 常駐スケジューラー", "part2_01_08_scheduler"),
+    },
+    "part2_01_08_scheduler.md": {
+        "prev": ("07 DB健全性監査", "part2_01_07_audit"),
+        "next": ("第2編第2章：プラグインアーキテクチャとサイドカー", "part2_02_plugin_architecture"),
+    },
+}
 
-# 各アトミック仕様書の完全定義 (100行未満厳守・プレースホルダー置換)
 TEMPLATES = {
     # 00: 総合インデックス
     "part2_01_00_index.md": """@NAV@
@@ -304,12 +340,19 @@ def build_atomic_specs(output_dir: Path, dry_run: bool):
 
     for filename, raw_template in TEMPLATES.items():
         filepath = output_dir / filename
-        content = raw_template.replace("@NAV@", HEADER_NAV).replace("@BT@", BT)
+        
+        # ファイルごとのナビゲーションバーを動的生成
+        nav_info = NAV_CHAIN[filename]
+        prev_title, prev_target = nav_info["prev"]
+        next_title, next_target = nav_info["next"]
+        nav_bar = f"[[← {prev_title}|{prev_target}]] | [[📚 目次 (Home)|Home]] | [[{next_title} →|{next_target}]]"
+
+        content = raw_template.replace("@NAV@", nav_bar).replace("@BT@", BT)
         lines = content.strip().split("\n")
         line_count = len(lines)
 
         status_flag = "PASS" if line_count <= 100 else "EXCEED"
-        print(f"[{status_flag}] {filename:<28} : {line_count:>3} 行")
+        print(f"[{status_flag}] {filename:<28} : {line_count:>3} 行 (Prev: {prev_target} / Next: {next_target})")
 
         if line_count > 100:
             print(f"  [!] 警告: {filename} が100行を超過しています！")
@@ -318,7 +361,7 @@ def build_atomic_specs(output_dir: Path, dry_run: bool):
             filepath.write_text(content.strip() + "\n", encoding="utf-8")
 
     if not dry_run:
-        print(f"\n🎉 全 {len(TEMPLATES)} ファイルのアトミック仕様書を正常生成・更新いたしました！")
+        print(f"\n🎉 全 {len(TEMPLATES)} ファイルのアトミック仕様書（巡回チェーン完全接続）を反映いたしました！")
     else:
         print(f"\n💡 Dry-Run完了: ファイル書き込みを実行するには `--run` を付けてください。")
 

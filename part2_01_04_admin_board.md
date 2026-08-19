@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 03 インメモリプロキシ仕様|part2_01_03_proxy]] | [[📚 目次 (Home)|Home]] | [[05 二重化バックアップ仕様 →|part2_01_05_backup]]
 
 # SPEC-ADMINBOARD-001: Settings UI (7大制御ビュー) ＆ Scraper View 仕様
 
@@ -34,4 +34,4 @@ sequenceDiagram
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 03 インメモリプロキシ仕様|part2_01_03_proxy]] | [[📚 目次 (Home)|Home]] | [[05 二重化バックアップ仕様 →|part2_01_05_backup]]

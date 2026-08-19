@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 04 Admin Board仕様|part2_01_04_admin_board]] | [[📚 目次 (Home)|Home]] | [[06 災害復旧手順 →|part2_01_06_recovery]]
 
 # SPEC-BACKUP-001: 二重化バックアップ（Dual-Source DR）仕様
 
@@ -28,4 +28,4 @@ flowchart TD
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 04 Admin Board仕様|part2_01_04_admin_board]] | [[📚 目次 (Home)|Home]] | [[06 災害復旧手順 →|part2_01_06_recovery]]

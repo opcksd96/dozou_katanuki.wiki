@@ -1,4 +1,4 @@
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 05 二重化バックアップ仕様|part2_01_05_backup]] | [[📚 目次 (Home)|Home]] | [[07 DB健全性監査 →|part2_01_07_audit]]
 
 # SPEC-RECOVERY-001: 災害復旧（完全オフライン自動リストア）手順
 
@@ -23,4 +23,4 @@ graph TD
 
 ---
 
-[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →|part2_02_plugin_architecture]]
+[[← 05 二重化バックアップ仕様|part2_01_05_backup]] | [[📚 目次 (Home)|Home]] | [[07 DB健全性監査 →|part2_01_07_audit]]

@@ -1,11 +1,12 @@
+[[← 前の節: 3.2 Data & Skin Decorator|part3_03_2_data_decorator]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第4章：ドライバー層 →|part3_04_backend_driver]]
+
 # 第3編 第3章.3：Job & Process Orchestrator（管理コンソール向け非同期ジョブ制御）
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き")  
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-MIDDLEWARE-001-3  
 **バージョン** : 4.0.0  
 **作成日** : 2026-08-18  
-**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・管理コンソール専用・非同期サブプロセス制御純化）  
-
-**Navigation** : [← 前の節: 6.2 Data & Skin Decorator](part3_03_2_data_decorator) | [📚 目次 (Home)](Home) | [次の章: 第3編第4章 ドライバー層（Core Backend & Data Abstraction） →](part3_04_backend_driver)
+**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・管理コンソール専用・非同期サブプロセス制御純化）
 
 ---
 
@@ -82,4 +83,5 @@ $$\text{PROGRESS: } \{\text{current\_index}\}/\{\text{total\_count}\} \mid \{\te
 *   **`GET /api/jobs/status?id={job_id}`**: 進行中ジョブのリアルタイム進捗率・ステータス取得[cite: 5]。
 
 ---
-**Navigation** : [← 前の節: 6.2 Data & Skin Decorator](part3_03_2_data_decorator) | [📚 目次 (Home)](Home) | [次の章: 第3編第4章 ドライバー層（Core Backend & Data Abstraction） →](part3_04_backend_driver)
+
+[[← 前の節: 3.2 Data & Skin Decorator|part3_03_2_data_decorator]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第4章：ドライバー層 →|part3_04_backend_driver]]

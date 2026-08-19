@@ -1,11 +1,12 @@
+[[← インデックス: 第3編第3章 ミドルウェア層 ポータル|part3_03_0_middleware_index]] | [[📚 目次 (Home)|Home]] | [[次の節: 3.2 Data & Skin Decorator →|part3_03_2_data_decorator]]
+
 # 第3編 第3章.1：Middleware Core Components（要求オーケストレーションとリスト統治）
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き")  
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-MIDDLEWARE-001-1  
 **バージョン** : 4.0.0  
 **作成日** : 2026-08-18  
-**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・要求終端・中間JSONリスト統治・フォールトトレラント反復キュー純化）  
-
-**Navigation** : [← インデックス: 第6章 ミドルウェア層 ポータル](part3_03_0_middleware_index) | [📚 目次 (Home)](Home) | [次の節: 6.2 Data Decorator →](part3_03_2_data_decorator)
+**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・要求終端・中間JSONリスト統治・フォールトトレラント反復キュー純化）
 
 ---
 
@@ -137,4 +138,5 @@ flowchart TD
 *   **単一データフロー（UDF）の遵守**: 完成した `RenderTree` 配列は、フロントエンドの Composable 層（State）へ向けて一方向のみに流し込まれ、Stateless Pure View のテンプレートへ宣言的に展開されます[cite: 6]。
 
 ---
-**Navigation** : [← インデックス: 第6章 ミドルウェア層 ポータル](part3_03_0_middleware_index) | [📚 目次 (Home)](Home) | [次の節: 6.2 Data Decorator →](part3_03_2_data_decorator)
+
+[[← インデックス: 第3編第3章 ミドルウェア層 ポータル|part3_03_0_middleware_index]] | [[📚 目次 (Home)|Home]] | [[次の節: 3.2 Data & Skin Decorator →|part3_03_2_data_decorator]]

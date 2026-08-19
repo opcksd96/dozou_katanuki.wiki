@@ -1,11 +1,12 @@
+[[← 前の節: 3.1 Middleware Core Components|part3_03_1_middleware_core]] | [[📚 目次 (Home)|Home]] | [[次の節: 3.3 Job & Process Orchestrator →|part3_03_3_job_orchestrator]]
+
 # 第3編 第3章.2：Data & Skin Decorator（描画データ装飾とスキン配信）
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き")  
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-MIDDLEWARE-001-2  
 **バージョン** : 4.0.0  
 **作成日** : 2026-08-18  
-**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・プラグインインターフェース・Skin配信統合・ゼロレイテンシ純化）  
-
-**Navigation** : [← 前の節: 6.1 Middleware Core Components](part3_03_1_middleware_core) | [📚 目次 (Home)](Home) | [次の節: 6.3 Job & Process Orchestrator →](part3_03_3_job_orchestrator)
+**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ・プラグインインターフェース・Skin配信統合・ゼロレイテンシ純化）
 
 ---
 
@@ -168,4 +169,5 @@ func ToRenderTree(item models.UnifiedNormalizedJSON, platform string) models.Ren
 *   **`GET /api/plugins/{platform}/skin/controller`**: `skin/controller.js` (MIME: `application/javascript`) を配信（スレッド探索やカルーセル操作）[cite: 1]。
 
 ---
-**Navigation** : [← 前の節: 6.1 Middleware Core Components](part3_03_1_middleware_core) | [📚 目次 (Home)](Home) | [次の節: 6.3 Job & Process Orchestrator →](part3_03_3_job_orchestrator)
+
+[[← 前の節: 3.1 Middleware Core Components|part3_03_1_middleware_core]] | [[📚 目次 (Home)|Home]] | [[次の節: 3.3 Job & Process Orchestrator →|part3_03_3_job_orchestrator]]

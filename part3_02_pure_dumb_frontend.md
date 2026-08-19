@@ -1,13 +1,14 @@
+[[← 前の章: 第3編第1章：データベース設計と仮想ストレージプール|part3_01_database_design]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第3章：ミドルウェア層インデックス →|part3_03_0_middleware_index]]
+
 # 第3編 第2章：フロントエンド層概論（Pure Dumb UI Framework）
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
-**ドキュメントID** : SPEC-PRESENTATION-001  
-**バージョン** : 3.6.0  
-**作成日** : 2026-08-17  
-**ステータス** : 正式仕様（Dumb UI一般化・シグナル・UDF原則、設定管理系コンポーネント、SVGプレースホルダーフィラー出し分け・3段階メディアステータス表示、外部プラグイン統合規約、汎用ルーター）  
 
-**Navigation** : [← 前の章: 第3編第1章：データベース設計と仮想ストレージプール](part3_01_database_design) | [📚 目次 (Home)](Home) | [次の章: 第3編第3章：ミドルウェア層（Middleware Hub & Proxy） →](part3_03_0_middleware_index)
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
+**ドキュメントID** : SPEC-FRONTEND-001  
+**バージョン** : 4.0.0 (Wailsキメラデスクトップ統合仕様)  
+**作成日** : 2026-08-18  
+**ステータス** : 正式仕様（Dumb UI一般化・シグナル・UDF原則、設定管理系コンポーネント、SVGプレースホルダーフィラー出し分け）
 
---------------------------------------------------------------------------------
+---
 
 ## 2.1 宣言型UIと単一データフロー（UDF）パラダイム
 本システムのフロントエンド（Vue 3.5）は、特定のSNSプラットフォームに依存する自律的なビジネスロジックや複雑なURL組み立てを一切持たず、Goミドルウェア（:5175）から受領した汎用的なデータ構造 `RenderTree` を忠実に描画する**「純粋なプレゼンテーション層（Foolish Frontend）」**として設計されています [35, 36]。
@@ -298,6 +299,6 @@ Dumbコンポーネントが、1ファイル100行以下のルールを守りな
 *   **js-yaml** (フロントエンド向け YAML パーサー):
     *   ミドルウェア（:5175）の `GET /api/plugins/{platform}/skin/layout` からプレーンテキストで中継サーブされた `layout.yaml` を、フロントエンド内で瞬時に型安全な JSON オブジェクトへとパース・デシリアライズします [50, 6.2.3]。
 
---------------------------------------------------------------------------------
+---
 
 [[← 前の章: 第3編第1章：データベース設計と仮想ストレージプール|part3_01_database_design]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第3章：ミドルウェア層インデックス →|part3_03_0_middleware_index]]

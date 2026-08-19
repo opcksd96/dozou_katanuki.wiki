@@ -1,11 +1,12 @@
+[[← 前の章: 第3編第2章：フロントエンド層概論|part3_02_pure_dumb_frontend]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第4章：ドライバー層 →|part3_04_backend_driver]]
+
 # 第3編 第3章：ミドルウェア層インデックス (Intelligent Hub Architecture)
-**プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き")  
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-MIDDLEWARE-000  
 **バージョン** : 4.0.0  
 **作成日** : 2026-08-18  
-**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ準拠・プロキシ層委譲完了・サブファイル細分化）  
-
-**Navigation** : [← 前の章: 第3編第2章：フロントエンド層](part3_02_pure_dumb_frontend) | [📚 目次 (Home)](Home) | [次の章: 第3編第4章：バックエンド層 →](part3_04_backend_driver)
+**ステータス** : 正式仕様（Wails v2 キメラアーキテクチャ準拠・プロキシ層委譲完了・サブファイル細分化）
 
 ---
 
@@ -26,4 +27,5 @@ v4.0.0のアーキテクチャ大改修により、ミドルウェア層は劇�
 レンダリングとスクレイピングを統合した「中核プラグイン」がインジェクトされ、最終的な表示形式（レイアウト・デザイン）が決定される拡張領域です。
 
 ---
+
 [[← 前の章: 第3編第2章：フロントエンド層概論|part3_02_pure_dumb_frontend]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第4章：ドライバー層 →|part3_04_backend_driver]]

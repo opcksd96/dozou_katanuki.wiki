@@ -1,11 +1,12 @@
-# 第3編 第4章：ドライバー層（Core Backend Driver & Data Abstraction）
-**プロジェクト名** : dozou_katanuki (SNS Timeline, Pluggable UI & Multi-Format Archival System)  
-**ドキュメントID** : SPEC-DRIVER-001  
-**バージョン** : 3.5.0  
-**作成日** : 2026-08-17  
-**ステータス** : 正式仕様（GORMモデル完全一般化・多言語事前翻訳カラム・:9998プロキシ仕様の第6章完全移管・純粋ストレージドライバ純化）  
+[[← 前の章: 第3編第3章：ミドルウェア層インデックス|part3_03_0_middleware_index]] | [[📚 目次 (Home)|Home]] | [[次の章: 第4編第1章：参考資料・技術文献・型定義カタログ・公式リンク集 →|part4_01_references_and_literature]]
 
-**Navigation** : [← 前の章: 第3編第3章 ミドルウェア層（Intelligent Hub & Middleware Architecture）](part3_03_0_middleware_index) | [📚 目次 (Home)](Home) | [次の章: 第1編第3章：ローカルストレージ保全とメディアポリシー →](part1_03_storage_persistence)
+# 第3編 第4章：ドライバー層（Core Backend Driver & Data Abstraction）
+
+**プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
+**ドキュメントID** : SPEC-DRIVER-001  
+**バージョン** : 4.0.0  
+**作成日** : 2026-08-18  
+**ステータス** : 正式仕様（GORMモデル完全一般化・多言語事前翻訳カラム・純粋ストレージドライバ純化）
 
 ---
 

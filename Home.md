@@ -23,9 +23,9 @@
 ## 📦 【Part 2】 Wails App Shell ＆ 運用基盤 (Shell & Governance)
 システム全体を包み込む「外殻（Wails）」の起動・プロセスライフサイクルと、統合管理機構・拡張機構を定義します。
 
-* **[Wails App Shell ＆ 統合管理基盤](part2_01_00_index.md)**
+* **[Wails App Shell ＆ 統合管理基盤](part2_01_00_index)**
   `wails.json` を軸としたプロセスライフサイクル制御（`taskkill`道連れによるゾンビ化防止）と、統合設定ファイル `config.json` を操作するGUI基盤「Admin Board」の仕様。
-* **[プラグインアーキテクチャとサイドカー](part2_02_plugin_architecture.md)**
+* **[プラグインアーキテクチャとサイドカー](part2_02_plugin_architecture)**
   レンダリングプラグイン（Go）、Python非常駐サルベージサイドカーパイプライン、Stashインジェクション。
 
 ---

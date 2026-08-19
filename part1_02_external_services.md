@@ -1,6 +1,6 @@
-[[← 前の章: 第1章：技術仕様とバックボーン|01_technical_specs_and_backbone]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3章：実装規約・制約原則 →|03_implementation_principles_and_constraints]]
+[[← 前の章: 第1編第1章：技術仕様とバックボーン|part1_01_technical_specs]] | [[📚 目次 (Home)|Home]] | [[次の章: 第1編第4章：実装規約・制約原則 →|part1_04_implementation_principles]]
 
-### 第2章：外部サービスの概要とサルベージ技術 (External Services & Salvage Technologies)
+### 第1編 第2章：外部サービスの概要とサルベージ技術 (External Services & Salvage Technologies)
 
 **プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-EXTERNAL-001  
@@ -96,4 +96,4 @@ GORM（Go ORM）は、Goの型安全な構造体をSQLite3のデータベース�
 
 ---
 
-[[← 前の章: 第1章：技術仕様とバックボーン|01_technical_specs_and_backbone]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3章：実装規約・制約原則 →|03_implementation_principles_and_constraints]]
+[[← 前の章: 第1編第1章：技術仕様とバックボーン|part1_01_technical_specs]] | [[📚 目次 (Home)|Home]] | [[次の章: 第1編第4章：実装規約・制約原則 →|part1_04_implementation_principles]]

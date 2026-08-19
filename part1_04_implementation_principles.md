@@ -1,6 +1,6 @@
-[[← 前の章: 第2章：外部サービスの概要とサルベージ技術|02_external_services_and_salvage]] | [[📚 目次 (Home)|Home]] | [[次の章: 第4章：データベース設計と仮想ストレージプール →|04_database_and_virtual_storage_pool]]
+[[← 前の章: 第2章：外部サービスの概要とサルベージ技術|part1_02_external_services]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第1章：データベース設計と仮想ストレージプール →|part3_01_database_design]]
 
-### 第3章：実装規約・制約原則（宣言型UI・UDF・AI駆動開発と開発者リファレンス）
+### 第1編 第4章：実装規約・制約原則（宣言型UI・UDF・AI駆動開発と開発者リファレンス）
 
 **プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-PRINCIPLE-001  
@@ -104,4 +104,4 @@ DBパスを散逸させることを厳密に禁止します。常に同じ相対
 
 ---
 
-[[← 前の章: 第2章：外部サービスの概要とサルベージ技術|02_external_services_and_salvage]] | [[📚 目次 (Home)|Home]] | [[次の章: 第4章：データベース設計と仮想ストレージプール →|04_database_and_virtual_storage_pool]]
+[[← 前の章: 第2章：外部サービスの概要とサルベージ技術|part1_02_external_services]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第1章：データベース設計と仮想ストレージプール →|part3_01_database_design]]

@@ -1,11 +1,11 @@
-# 第5章：プレゼンテーション層概論（Foolish Frontend & 宣言型UI）
+# 第3編 第2章：フロントエンド層概論（Foolish Frontend & 宣言型UI）
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-PRESENTATION-001  
 **バージョン** : 3.6.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（Dumb UI一般化・シグナル・UDF原則、設定管理系コンポーネント、SVGプレースホルダーフィラー出し分け・3段階メディアステータス表示、外部プラグイン統合規約、汎用ルーター）  
 
-**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool) | [📚 目次 (Home)](Home) | [次の章: 第6章：ミドルウェア層（Middleware Hub & Proxy） →](06_thick_middleware_and_proxy_v4)
+**Navigation** : [← 前の章: 第3編第1章：データベース設計と仮想ストレージプール](part3_01_database_design) | [📚 目次 (Home)](Home) | [次の章: 第3編第3章：ミドルウェア層（Middleware Hub & Proxy） →](part3_03_0_middleware_index)
 
 --------------------------------------------------------------------------------
 
@@ -300,5 +300,5 @@ Dumbコンポーネントが、1ファイル100行以下のルールを守りな
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第4章：データベース設計と仮想ストレージプール](04_database_and_virtual_storage_pool) | [📚 目次 (Home)](Home) | [次の章: 第6章 ミドルウェア層（Intelligent Hub & Middleware Architecture） →](06_0_middleware_index)
+**Navigation** : [← 前の章: 第3編第1章：データベース設計と仮想ストレージプール](part3_01_database_design) | [📚 目次 (Home)](Home) | [次の章: 第3編第3章 ミドルウェア層（Intelligent Hub & Middleware Architecture） →](part3_03_0_middleware_index)
 

@@ -1,11 +1,11 @@
-# 第9章：プラグインアーキテクチャとサイドカー (Plugin Architecture & Sidecar)
+# 第2編 第2章：プラグインアーキテクチャとサイドカー
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)
 **ドキュメントID** : SPEC-PLUGIN-001
 **バージョン** : 3.3.0
 **作成日** : 2026-08-17
 **ステータス** : 正式仕様（統合プラグイン `plugins/` 規格・Go製レンダラー・Python 3Arrows・3段階メディア確保ライフサイクル・ミドルウェア非同期制御・ポート9998同期）
 
-**Navigation** : [← 前の章: 第8章：ローカルストレージ保全とメディアポリシー](08_storage_persistence_and_media_policy_v2) | [📚 目次 (Home)](Home) | [次の章: 第10章：Admin & Governance（システム管理・設定・保守層） →](10_admin_board_and_governance_v5)
+**Navigation** : [← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー](part1_03_storage_persistence) | [📚 目次 (Home)](Home) | [次の章: 第2編第1章：Admin & Governance（システム管理・設定・保守層） →](part2_01_administration_and_recovery)
 
 --------------------------------------------------------------------------------
 
@@ -327,4 +327,4 @@ Python非常駐サイドカー（Mutator）がSQLite3にデータを書き込む
 
 --------------------------------------------------------------------------------
 
-**Navigation** : [← 前の章: 第8章：ローカルストレージ保全とメディアポリシー](08_storage_persistence_and_media_policy_v2) | [📚 目次 (Home)](Home) | [次の章: 第10章：Admin & Governance（システム管理・設定・保守層） →](10_admin_board_and_governance_v5)
+**Navigation** : [← 前の章: 第1編第3章：ローカルストレージ保全とメディアポリシー](part1_03_storage_persistence) | [📚 目次 (Home)](Home) | [次の章: 第2編第1章：Admin & Governance（システム管理・設定・保守層） →](part2_01_administration_and_recovery)

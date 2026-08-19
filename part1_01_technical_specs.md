@@ -1,6 +1,6 @@
-[[← DocWiki ポータル|Home]] | [[次の章: 第2章：外部サービスの概要とサルベージ技術 →|02_external_services_and_salvage]]
+[[← DocWiki ポータル|Home]] | [[次の章: 第1編第2章：外部サービスの概要とサルベージ技術 →|part1_02_external_services]]
 
-### 第1章：技術仕様とバックボーン (Technical Specs & Backbone)
+### 第1編 第1章：技術仕様とバックボーン (Technical Specs & Backbone)
 
 **プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-BACKBONE-001  
@@ -127,4 +127,4 @@ flowchart LR
 
 ---
 
-[[← DocWiki ポータル|Home]] | [[次の章: 第2章：外部サービスの概要とサルベージ技術 →|02_external_services_and_salvage]]
+[[← DocWiki ポータル|Home]] | [[次の章: 第1編第2章：外部サービスの概要とサルベージ技術 →|part1_02_external_services]]

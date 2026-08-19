@@ -1,11 +1,11 @@
-# 第8章：ローカルストレージ保全とメディアポリシー (Storage Persistence & Media Policy)
+# 第1編 第3章：ローカルストレージ保全とメディアポリシー (Storage Persistence & Media Policy)
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-STORAGE-001  
 **バージョン** : 3.1.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（アバター露出隠蔽・3桁世代リゾルバ・Stash完全分離統合・クレンジングアルゴリズム詳細化）
 
-**Navigation** : [← 前の章: 第7章：ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4) | [📚 目次 (Home)](Home) | [次の章: 第9章：プラグインアーキテクチャとサイドカー →](09_plugin_architecture_and_sidecar_v3)
+**Navigation** : [← 前の章: 第3編第4章：ドライバー層（Core Backend API）](part3_04_backend_driver) | [📚 目次 (Home)](Home) | [次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →](part2_02_plugin_architecture)
 
 --------------------------------------------------------------------------------
 
@@ -283,4 +283,4 @@ def reconcile_stash_ids_to_sqlite(core_backend_url: str):
 3.  **マルチプラットフォームの衝突回避**：
     異なるSNSで万が一同じ数値の投稿ID（PostID）がコンフリクトした場合でも、タイトルプレフィックスによって完全に名前空間が分かれるため、リレーションの紐付けエラーが100%防止されます。
 
-**Navigation** : [← 前の章: 第7章：ドライバー層（Core Backend API）](07_robust_backend_driver_and_api_v4) | [📚 目次 (Home)](Home) | [次の章: 第9章：プラグインアーキテクチャとサイドカー →](09_plugin_architecture_and_sidecar_v3)
+**Navigation** : [← 前の章: 第3編第4章：ドライバー層（Core Backend API）](part3_04_backend_driver) | [📚 目次 (Home)](Home) | [次の章: 第2編第2章：プラグインアーキテクチャとサイドカー →](part2_02_plugin_architecture)

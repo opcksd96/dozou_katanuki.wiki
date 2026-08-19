@@ -1,6 +1,6 @@
-[[← 前の章: 第3章：実装規約・制約原則|03_implementation_principles_and_constraints]] | [[📚 目次 (Home)|Home]] | [[次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →|05_foolish_frontend_and_declarative_ui_v4]]
+[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第2章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →|part3_02_pure_dumb_frontend]]
 
-### 第4章：データベース設計と仮想ストレージプール (Database Design & Virtual Storage Pool)
+### 第3編 第1章：データベース設計と仮想ストレージプール (Database Design & Virtual Storage Pool)
 
 **プロジェクト名** : dozou_katanuki (Wails-Stash Hybrid "土蔵・型抜き" Multi-Format Local Archival System)  
 **ドキュメントID** : SPEC-DATABASE-001  
@@ -204,4 +204,4 @@ func InitDatabase(dbPath string) *gorm.DB {
 
 ---
 
-[[← 前の章: 第3章：実装規約・制約原則|03_implementation_principles_and_constraints]] | [[📚 目次 (Home)|Home]] | [[次の章: 第5章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →|05_foolish_frontend_and_declarative_ui_v4]]
+[[← 前の章: 第1編第4章：実装規約・制約原則|part1_04_implementation_principles]] | [[📚 目次 (Home)|Home]] | [[次の章: 第3編第2章：プレゼンテーション層概論（Foolish Frontend & Vue 3） →|part3_02_pure_dumb_frontend]]

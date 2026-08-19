@@ -1,11 +1,11 @@
-# 第7章：ドライバー層（Core Backend & Data Abstraction）
+# 第3編 第4章：ドライバー層（Core Backend & Data Abstraction）
 **プロジェクト名** : dozou_katanuki (SNS Timeline, Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-DRIVER-001  
 **バージョン** : 3.5.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（GORMモデル完全一般化・多言語事前翻訳カラム・:9998プロキシ仕様の第6章完全移管・純粋ストレージドライバ純化）  
 
-**Navigation** : [← 前の章: 第6章 ミドルウェア層（Intelligent Hub & Middleware Architecture）](06_0_middleware_index) | [📚 目次 (Home)](Home) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2)
+**Navigation** : [← 前の章: 第3編第3章 ミドルウェア層（Intelligent Hub & Middleware Architecture）](part3_03_0_middleware_index) | [📚 目次 (Home)](Home) | [次の章: 第1編第3章：ローカルストレージ保全とメディアポリシー →](part1_03_storage_persistence)
 
 ---
 
@@ -326,4 +326,4 @@ Python非常駐サイドカー（Mutator）または手動WARCインポートバ
 
 ---
 
-**Navigation** : [← 前の章: 第6章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](06_thick_middleware_and_proxy_v4) | [📚 目次 (Home)](Home) | [次の章: 第8章：ローカルストレージ保全とメディアポリシー →](08_storage_persistence_and_media_policy_v2)
+**Navigation** : [← 前の章: 第3編第3章：コンテンツディスパッチャー層（Middleware Hub & Proxy）](part3_03_0_middleware_index) | [📚 目次 (Home)](Home) | [次の章: 第1編第3章：ローカルストレージ保全とメディアポリシー →](part1_03_storage_persistence)

@@ -1,11 +1,11 @@
-# 第11章：技術カタログ＆開発・規約リファレンス
+# 第4編 第1章：参考資料・技術文献・型定義カタログ・公式リンク集
 **プロジェクト名** : dozou_katanuki (Pluggable UI & Multi-Format Local Archival System "土蔵・型抜き") Pluggable UI & Multi-Format Archival System)  
 **ドキュメントID** : SPEC-REFERENCE-001  
 **バージョン** : 3.6.0  
 **作成日** : 2026-08-17  
 **ステータス** : 正式仕様（パラダイム・規約・言語・モジュール・外部アプリ・Webサービス一元技術カタログ化）  
 
-**Navigation** : [← 前の章: 第10章：システム管理・設定・保守](10_admin_board_and_governance_v5) | [📚 目次 (Home)](Home) | [DocWiki ポータルへ戻る →](Home)
+**Navigation** : [← 前の章: 第2編第1章：システム管理・設定・保守](part2_01_administration_and_recovery) | [📚 目次 (Home)](Home) | [DocWiki ポータルへ戻る →](Home)
 
 --------------------------------------------------------------------------------
 
@@ -217,4 +217,4 @@ AIエージェントによるハルシネーション（暴走・デグレード
 
 ---
 
-**Navigation** : [← 前の章: 第10章：システム管理・設定・保守](10_admin_board_and_governance_v5) | [📚 目次 (Home)](Home) | [DocWiki ポータルへ戻る →](Home)
+**Navigation** : [← 前の章: 第2編第1章：システム管理・設定・保守](part2_01_administration_and_recovery) | [📚 目次 (Home)](Home) | [DocWiki ポータルへ戻る →](Home)

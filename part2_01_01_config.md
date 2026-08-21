@@ -12,7 +12,12 @@
 * **broadcast**: 家庭内LANキャスト有効化フラグ、許可サブネット（CIDR）。
 * **appearance**: 3言語対応の優先フォントファミリー定義。
 
-## 2. 「Stash使わんし！」モード (物理フォルダ保存ポリシー)
+## 2. Stash `config.yml` 透過同期仕様 (Zero-Config Stash Bridge)
+`dozou_katanuki` の `config.json` を変更・保存（`SaveConfig` RPC）したタイミングで、内部に同包される `bin/config.yml` のコア設定（`host`, `port`, `dangerous_allow_public_without_auth`）が透過的・安全に自動同期されます。
+* **セルフリブート保護**: Stash 起動時ではなく、dozou の設定保存時のみ同期を走らせることで、Stash 自身のセルフリブートや設定変更との競合・意図せぬ巻き戻りを完全に防止します。
+* **LAN透過アクセス**: `host: 0.0.0.0`, `port: 9999`, `dangerous_allow_public_without_auth: "true"` が保証され、LAN内の別端末からでも直接 `http://<HostIP>:9999` で Stash WebUI にアクセス可能となります。
+
+## 3. 「Stash使わんし！」モード (物理フォルダ保存ポリシー)
 `storage.stash_enabled` が `false` の場合、システムは Stashapp を起動せず、軽量な物理フォルダダイレクトサーブモードへ自律移行します。
 
 * **物理マッピング**: ダウンロード完了ファイルを `{local_media_dir}/{platform}/{username}/{media_id}` にフラット保存。

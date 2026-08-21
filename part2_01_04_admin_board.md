@@ -9,7 +9,7 @@ Vue 3 フロントエンドは状態ロジックを持たず、Actionイベン�
 1. **Job コントローラー ＆ Scraper View**: サルベージキック、StdoutPipeによるリアルタイム進捗ログ疑似端末。
 2. **Whitelist 管理ビュー**: 対象アカウント・キーワードのCRUDおよびトグル。
 3. **個別記事編集ビュー**: 3言語翻訳テキスト（`full_text_ja/en/zh`）の手動微調整・保存。
-4. **Stashスマート別窓導線**: `http://127.0.0.1:9999/scenes/{stash_scene_id}` への `_blank` 誘導。
+4. **Stashスマート別窓・LAN導線**: 接続元クライアントのアクセスホスト（`window.location.hostname`）に応じて動的解決される `http://{hostname}:{stash_port}/` への `_blank` 誘導およびURLワンクリックコピー。LAN内端末からも誤作動なくStash WebUIを開通。
 5. **デフォルトCSSエディタ**: `plugins/{platform}/skin/design.css` のブラウザ直接編集・上書き。
 6. **フォント微調整パネル**: 日・英・中の優先フォントをCSSカスタム変数へ動的シグナル同期。
 7. **「Stash使わんし！」モードトグル**: `storage.stash_enabled` のワンクリック切り替え。
